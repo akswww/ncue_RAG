@@ -1,0 +1,75 @@
+version: '2.4'
+
+services:
+  # 1. 資料庫
+  mysql:
+    image: mysql:8.0
+    container_name: rag-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: 123  
+      MYSQL_DATABASE: rag_db
+      MYSQL_USER: E107
+      MYSQL_PASSWORD: 123
+    ports:
+      - "3306:3306"
+    volumes:
+      - /mnt/ray_shared/RAG/database:/var/lib/mysql
+    networks:
+      - ai-net
+
+
+  # 2. Ollama 
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    restart: always
+    ports:
+      - "11434:11434"
+    volumes:
+      - /mnt/ray_shared/RAG/ollama_data:/root/.ollama
+    networks:
+      - ai-net
+    runtime: nvidia
+    environment:
+      NVIDIA_VISIBLE_DEVICES: "all"
+      NVIDIA_DRIVER_CAPABILITIES: "compute,utility"
+
+  # 3. 自己的
+  rag-python:
+    build: . 
+    container_name: rag-python
+    restart: always
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_USER: E107
+      MYSQL_PASSWORD: 123
+      MYSQL_DB: rag_db
+      OLLAMA_BASE_URL: http://ollama:11434
+    ports:
+      - "5000:5000"  
+    depends_on:
+      mysql:
+        condition: service_started
+      ollama:
+        condition: service_started
+    networks:
+      - ai-net
+
+  # 4. Nginx 
+  nginx:
+    image: nginx:latest
+    container_name: rag-nginx
+    restart: always
+    ports:
+        - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - /mnt/ray_shared/RAG/certs:/mnt/ray_shared/RAG/certs:ro
+    depends_on:
+      - rag-python
+    networks:
+      - ai-net
+networks:
+  ai-net:
+    driver: bridge

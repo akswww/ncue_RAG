@@ -1,0 +1,214 @@
+/* ==========================================
+   RAG 知識庫管理系統 - 主樣式檔
+   ========================================== */
+
+body {
+    font-family: "Microsoft JhengHei", Arial, sans-serif;
+    background-color: #f9f9f9;
+    color: #333;
+    line-height: 1.6;
+    margin: 0;
+    padding-bottom: 100px; /* 預留底部空間給懸浮球 */
+}
+
+.container {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+h1 { text-align: center; color: #2c3e50; }
+h2 { font-size: 1.2rem; margin-top: 0; color: #34495e; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+
+.section {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* 按鈕與輸入框通用樣式 */
+button {
+    padding: 10px 20px;
+    font-size: 14px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+button:hover { background-color: #2980b9; }
+button:disabled { background-color: #bdc3c7; cursor: not-allowed; }
+
+input[type="text"], input[type="file"] {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-right: 10px;
+}
+
+/* 結果顯示區塊 (Result Box) */
+.result-box {
+    background: #f8f9fa;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 6px;
+    border-left: 5px solid #3498db;
+    font-size: 0.95rem;
+    min-height: 20px;
+    word-wrap: break-word;
+}
+
+/* Loading 文字 */
+.loading { color: #7f8c8d; font-style: italic; }
+
+/* --- Markdown 內容樣式 (共用於主頁面與聊天室) --- */
+.markdown-body p { margin-bottom: 10px; }
+.markdown-body ul, .markdown-body ol { margin-left: 20px; margin-bottom: 10px; }
+.markdown-body code { background-color: #e9ecef; padding: 2px 4px; border-radius: 4px; font-family: monospace; color: #c7254e; }
+.markdown-body pre { background-color: #2d3436; color: #f1f2f6; padding: 10px; border-radius: 5px; overflow-x: auto; }
+.markdown-body table { border-collapse: collapse; width: 100%; margin-bottom: 10px; font-size: 0.9em; }
+.markdown-body th, .markdown-body td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+.markdown-body th { background-color: #f2f2f2; }
+.markdown-body blockquote { border-left: 4px solid #ddd; margin: 0; padding-left: 10px; color: #777; }
+
+/* --------------------------------------------------------- */
+/* --- 懸浮球與聊天視窗樣式 --- */
+/* --------------------------------------------------------- */
+
+#floating-ball {
+    position: fixed; 
+    top: 50%;
+    right: 40px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    z-index: 10000;
+    user-select: none;
+    touch-action: none;
+    cursor: pointer;
+    transition: transform 0.1s;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+#floating-ball:active { transform: scale(0.95); }
+
+#chat-window {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: clamp(320px, 28vw, 440px);
+    height: clamp(420px, 60vh, 640px);
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+#chat-window.show { opacity: 1; visibility: visible; transform: translateY(0); }
+
+.chat-header {
+    background-color: #007bff;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+}
+
+.close-btn { cursor: pointer; font-size: 18px; }
+
+.chat-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background-color: #f9f9f9;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.message {
+    max-width: 85%;
+    padding: 10px 15px;
+    border-radius: 15px;
+    line-height: 1.5;
+    word-wrap: break-word;
+}
+
+.message.user {
+    align-self: flex-end;
+    background-color: #007bff;
+    color: white;
+    border-bottom-right-radius: 2px;
+}
+
+.message.bot {
+    align-self: flex-start;
+    background-color: #fff;
+    color: #333;
+    border: 1px solid #eee;
+    border-bottom-left-radius: 2px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+#chat-note {
+    background-color: #fff3cd;
+    color: #856404;
+    padding: 1px 1px;
+    text-align: center;
+    font-size: 12px;
+    border-top: 1px solid #ffeeba;
+}
+
+/* 針對 Bot 回應中的 Markdown 做微調，避免跑版 */
+.message.bot img { max-width: 100%; height: auto; }
+.message.bot pre { max-width: 100%; }
+
+.chat-input-area {
+    padding: 10px;
+    border-top: 1px solid #ddd;
+    display: flex;
+    gap: 10px;
+    background-color: white;
+}
+
+.chat-input-area input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    outline: none;
+}
+
+.chat-input-area button {
+    padding: 8px 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+@media (max-width: 480px) {
+    #chat-window { width: 90%; right: 5%; bottom: 90px; height: 60vh; }
+}

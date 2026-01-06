@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG 知識庫系統</title>
+    
+    <!-- 外部 CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    
+    <!-- Markdown 解析庫 -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>📄 RAG 知識庫管理系統</h1>
+
+        <div class="section">
+            <h2>1. 上傳 PDF / TXT 檔案</h2>
+            <p style="font-size: 0.9rem; color: #666;">將本地檔案加入知識庫</p>
+            <input type="file" id="fileInput">
+            <button onclick="uploadFile()">上傳檔案</button>
+            <div id="uploadResult" class="result-box markdown-body">準備就緒</div>
+        </div>
+
+        <div class="section">
+            <h2>2. 從網頁爬取內容</h2>
+            <p style="font-size: 0.9rem; color: #666;">輸入網址，系統將自動抓取文字並存入知識庫</p>
+            <input type="text" id="urlInput" style="width: 60%;" placeholder="https://www.ncue.edu.tw/...">
+            <button onclick="scrapeWeb()" id="scrapeBtn">開始爬取</button>
+            <div id="scrapeResult" class="result-box markdown-body">準備就緒</div>
+        </div>
+
+        <div class="section">
+            <h2>3. 建立/更新向量資料庫</h2>
+            <p style="font-size: 0.9rem; color: #666;">將上述上傳或爬取的資料轉換為向量索引</p>
+            <button onclick="createdb()" id="dbBtn" style="background-color: #27ae60;">建立 DB</button>
+            <div id="dbResult" class="result-box markdown-body">等待執行...</div>
+        </div>
+
+        <div class="section">
+            <h2>4. 快速提問</h2>
+            <p style="font-size: 0.9rem; color: #666;">這裡是提問，也可以使用懸浮球。</p>
+            <div style="display: flex; gap: 10px;">
+                <input type="text" id="questionInput" style="flex-grow: 1;" placeholder="輸入你的問題..." onkeypress="handleChatKey(event)"> 
+                <button onclick="askQuestion()" id="askBtn" style="background-color: #e67e22;">送出</button>
+            </div>
+            <div id="answerResult" class="result-box markdown-body">等待提問...</div>
+        </div>
+    </div>
+
+
+    <div id="floating-ball">
+        <span>RAG</span>
+    </div>
+
+    <div id="chat-window">
+        <div class="chat-header">
+            <span>RAG 智能助手</span>
+            <span class="close-btn" onclick="toggleChat()">×</span>
+        </div>
+        <div class="chat-messages" id="message-container">
+            <div class="message bot">你好！我是你的查詢助手，有問題可以隨時問我！</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="輸入問題..." onkeypress="handleChatKeyPress(event)">
+            <button onclick="sendMessage()">發送</button>
+        </div>
+        <div id="chat-note" class="note markdown-body">
+            <p><span class="note-text">本系統使用 GPT 提供模型可能會出錯，請再次確定資料正確性。</span></p>
+        </div>
+
+    </div>
+
+    <!-- 外部 JavaScript -->
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

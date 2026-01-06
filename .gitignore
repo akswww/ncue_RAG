@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+faiss_index/
+certs/
+filelist/
+ollama_data/
+database/
