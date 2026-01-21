@@ -6,6 +6,8 @@
 // Part 1: 管理系統的 JavaScript 邏輯
 // ==========================================
 
+let isChatLoading = false;
+
 function uploadFile() {
     let fileInput = document.getElementById("fileInput");
     let resultBox = document.getElementById("uploadResult");
@@ -59,9 +61,11 @@ function askQuestion() {
     let resultBox = document.getElementById("answerResult");
     let btn = document.getElementById("askBtn");
     if (!question) { alert("請輸入問題！"); return; }
-
+    if (isChatLoading) { alert("請稍候，系統正在處理中..."); return; }
+    document.getElementById("questionInput").value = '';
     resultBox.innerHTML = '<span class="loading">AI 思考中...</span>';
     btn.disabled = true;
+    isChatLoading = true;
 
     let formData = new FormData();
     formData.append("question", question);
@@ -105,9 +109,11 @@ function askQuestion() {
                     });
                 }
                 resultBox.appendChild(container);
+                isChatLoading = false;
             } else {
                 // 一般文字回應，解析 Markdown
                 resultBox.innerHTML = marked.parse(text);
+                isChatLoading = false;
             }
         })
         .catch(err => { resultBox.innerText = "發生錯誤: " + err; })
@@ -262,8 +268,10 @@ function handleChatKey(e) {
 // --- 聊天發送 (已整合後端 API) ---
 function sendMessage() {
     const text = chatInput.value.trim();
-    if (!text) return;
-
+    if (!text) {alert("請輸入訊息！"); return; };
+    if (isChatLoading) { alert("請稍候，系統正在處理中..."); return; }
+    chatInput.value = '';
+    isChatLoading = true;
     // 1. 顯示使用者訊息
     addMessage(text, 'user');
     chatInput.value = '';
@@ -317,10 +325,12 @@ function sendMessage() {
                     container.appendChild(btn);
                 });
             }
+            isChatLoading = false;
             loadingDiv.appendChild(container);
             loadingDiv.classList.add('markdown-body');
         } else {
             // 一般文字回應，解析 Markdown
+            isChatLoading = false;
             loadingDiv.innerHTML = marked.parse(text);
             loadingDiv.classList.add('markdown-body');
         }

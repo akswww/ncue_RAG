@@ -39,7 +39,7 @@ from linebot.v3.webhooks import (
     FileMessageContent
 )
 from database import SQL
-
+import gc
 
 app = Flask(__name__)
 app.config["ENV"] = "development"
@@ -49,7 +49,7 @@ app.config["ALLOWED_EXTENSIONS"] = [".pdf", ".txt"]
 configuration = Configuration(access_token='WyN8y9WoPBoD3xA7fNQlvI2i2HoTID3ijsuL2FveaMaX9vCIUMtGd8590BTPH76b2GmXZOH8lK3P9kNr6gIZM5JRirCoIhZlxjgKE1gxW9fB7OWdUdlkg0jvVQjtr6oyy84c+LUXdcyXg5YvyCZPOAdB04t89/1O/w1cDnyilFU=')
 handler = WebhookHandler('f66dcd3fbe7b4e6b6b38a3bb20f270d1')
 pending_files = []
-sql = SQL()
+# sql = SQL()
 
 
 if os.path.exists("./faiss_index"):
@@ -59,8 +59,9 @@ if os.path.exists("./faiss_index"):
 else:
     texts = PDFExtractor.extract("./filelist")
     rag = RAG()
-
     vectordb = RAGVectorDB(texts=texts, embedding_model=rag.embedding_model)
+    del texts  # 立即釋放 texts
+    gc.collect()
     rag.reload_vector_store()
 
 def allowed_file(filename):
@@ -103,17 +104,14 @@ def extract_web():
 
     # 用換行分隔，strip=True 去掉前後空白
     full_text = body.get_text("\n", strip=True)
-
-    # 4. 簡單把連續空行壓縮一下（可選）
     lines = [line for line in (l.strip() for l in full_text.splitlines()) if line]
     full_text_clean = "\n".join(lines)
-
-    # 5. 寫入檔案
     url_hash = hashlib.md5(url.encode("utf-8")).hexdigest()
     filename = f"web_{url_hash}.txt"
     if os.path.exists(f"./filelist/{filename}"):
         vectordb.delete_index(filename)
         rag.reload_vector_store()
+        
     filepath = os.path.join("./filelist", filename)
     pending_files.append(filename)
 
@@ -138,6 +136,7 @@ def upload_file():
 
     os.makedirs("./filelist", exist_ok=True)
     if os.path.exists("./filelist/" + file.filename):
+
         vectordb.delete_index(file.filename)
         os.remove("./filelist/" + file.filename)
         rag.reload_vector_store()
@@ -159,6 +158,7 @@ def create_db():
     filelist = []
 
     if os.path.exists("./faiss_index") and pending_files:
+        
         for filename in pending_files:
             filepath = os.path.join("./filelist", filename)
             filelist.append(filepath)
@@ -167,21 +167,15 @@ def create_db():
         pdftest = PDFExtractor()
         newtexts = pdftest.read_newfile(files = filelist)
         print("newtexts:", newtexts)
-        # existing_db = FAISS.load_local(
-        #         "./faiss_index", 
-        #         rag.embedding_model, 
-        #         allow_dangerous_deserialization=True
-        #     )
-        # existing_db.add_documents(newtexts)
-        # existing_db.save_local("./faiss_index")
+
         vectordb.vector_store.add_documents(newtexts)
         vectordb.save("./faiss_index")
         del newtexts
+        del pdftest
         filelist = []
         pending_files = []
+        # 同步兩個物件
         rag.reload_vector_store()
-
-    if torch.cuda.is_available():
         torch.cuda.empty_cache()
     return "Vector database created successfully"
 
@@ -196,12 +190,12 @@ def question_api():
     question = request.form.get("question")
     if not question:
         return "Question is required."
-    if(question == "!check"):
-        data = sql.list_all()
-        return jsonify({"type": "list", "items": data})
-    else:
-        answer = rag.chain.invoke(question)
-        sql.add_qa(question, answer) 
+    # if(question == "!check"):
+    #     data = sql.list_all()
+    #     return jsonify({"type": "list", "items": data})
+    # else:
+    answer = rag.chain.invoke(question)
+        # sql.add_qa(question, answer) 
     return answer
 
 
@@ -213,12 +207,20 @@ def search_id():
     qa_id = request.form.get("id")
     if not qa_id:
         return "ID is required."
-    result = sql.get_by_id(int(qa_id))
-    if result:
-        return f"**問題：** {result['question']}\n\n**答案：** {result['answer']}"
-    return "找不到該筆資料"
+    # result = sql.get_by_id(int(qa_id))
+    # if result:
+    #     return f"**問題：** {result['question']}\n\n**答案：** {result['answer']}"
+    # return "找不到該筆資料"
 
-
+@app.route("/callback", methods=['POST'])
+def callback():
+    signature = request.headers['X-Line-Signature']
+    body = request.get_data(as_text=True)
+    try:
+        handler.handle(body, signature)
+    except InvalidSignatureError:
+        abort(400)
+    return 'OK'
 
 @handler.add(MessageEvent, message=TextMessageContent)
 def handle_message(event):
@@ -252,5 +254,6 @@ def handle_file_message(event):
                 messages=[TextMessage(text="檔案已收到並儲存。")]
             )
         )
+        
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)

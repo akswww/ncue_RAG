@@ -1,0 +1,132 @@
+nohup: ignoring input
+t=2026-01-20T13:55:23+0800 lvl=info msg="no configuration paths supplied"
+t=2026-01-20T13:55:23+0800 lvl=info msg="using configuration at default config path" path=/home/ray_cluster/snap/ngrok/340/.config/ngrok/ngrok.yml
+t=2026-01-20T13:55:23+0800 lvl=info msg="open config file" path=/home/ray_cluster/snap/ngrok/340/.config/ngrok/ngrok.yml err=nil
+t=2026-01-20T13:55:23+0800 lvl=info msg="FIPS 140 mode" enabled=false
+t=2026-01-20T13:55:23+0800 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+t=2026-01-20T13:55:23+0800 lvl=info msg="client session established" obj=tunnels.session
+t=2026-01-20T13:55:23+0800 lvl=info msg="tunnel session started" obj=tunnels.session
+t=2026-01-20T13:55:23+0800 lvl=info msg="started tunnel" obj=tunnels name=command_line addr=https://localhost:443 url=https://brinier-bernetta-degradingly.ngrok-free.dev
+t=2026-01-20T13:55:24+0800 lvl=info msg="update available" obj=updater
+t=2026-01-20T13:55:49+0800 lvl=info msg="join connections" obj=join id=86c03ff1bbb3 l=127.0.0.1:443 r=60.248.51.153:13453
+t=2026-01-20T13:55:50+0800 lvl=info msg="join connections" obj=join id=ccdc06269b9a l=127.0.0.1:443 r=60.248.51.153:13453
+t=2026-01-20T13:56:24+0800 lvl=info msg="join connections" obj=join id=708b52279884 l=127.0.0.1:443 r=[2401:e180:8de8:c115:94d3:8a41:52bb:fccc]:58558
+t=2026-01-20T13:56:25+0800 lvl=info msg="join connections" obj=join id=28ef516c5862 l=127.0.0.1:443 r=[2401:e180:8de8:c115:94d3:8a41:52bb:fccc]:58558
+t=2026-01-20T13:57:14+0800 lvl=info msg="join connections" obj=join id=7524d24d900d l=127.0.0.1:443 r=60.248.51.154:46254
+t=2026-01-20T13:57:14+0800 lvl=info msg="join connections" obj=join id=313d5418af2c l=127.0.0.1:443 r=60.248.51.154:46254
+t=2026-01-20T13:57:23+0800 lvl=info msg="join connections" obj=join id=6842af3d14de l=127.0.0.1:443 r=147.92.179.117:49614
+t=2026-01-20T13:59:04+0800 lvl=info msg="join connections" obj=join id=adab2ba60c0e l=127.0.0.1:443 r=147.92.179.119:56544
+t=2026-01-20T13:59:07+0800 lvl=info msg="join connections" obj=join id=3e03b79175df l=127.0.0.1:443 r=211.20.52.40:21623
+t=2026-01-20T13:59:07+0800 lvl=info msg="join connections" obj=join id=b990f9fe1dcc l=127.0.0.1:443 r=211.20.52.40:21623
+t=2026-01-20T13:59:08+0800 lvl=info msg="join connections" obj=join id=8e98d1d35b86 l=127.0.0.1:443 r=60.248.51.152:20040
+t=2026-01-20T13:59:17+0800 lvl=info msg="join connections" obj=join id=5557e4f8416d l=127.0.0.1:443 r=[2401:e180:8de8:c115:e19c:50c8:253b:debc]:61061
+t=2026-01-20T13:59:17+0800 lvl=info msg="join connections" obj=join id=c359d053bc70 l=127.0.0.1:443 r=[2401:e180:8de8:c115:e19c:50c8:253b:debc]:61061
+t=2026-01-20T13:59:18+0800 lvl=info msg="join connections" obj=join id=476774c207a0 l=127.0.0.1:443 r=[2401:e180:8de8:c115:e19c:50c8:253b:debc]:61062
+t=2026-01-20T14:08:55+0800 lvl=info msg="join connections" obj=join id=57f2e865e172 l=127.0.0.1:443 r=211.20.52.40:26523
+t=2026-01-20T14:08:55+0800 lvl=info msg="join connections" obj=join id=65e226fb75e6 l=127.0.0.1:443 r=211.20.52.40:26523
+t=2026-01-20T14:14:21+0800 lvl=info msg="join connections" obj=join id=d693257fffcd l=127.0.0.1:443 r=211.20.52.40:18130
+t=2026-01-20T14:14:21+0800 lvl=info msg="join connections" obj=join id=3e75ad610b1a l=127.0.0.1:443 r=211.20.52.40:18130
+t=2026-01-20T14:16:48+0800 lvl=info msg="join connections" obj=join id=eb922eaa90ac l=127.0.0.1:443 r=211.20.52.40:18130
+t=2026-01-20T14:23:18+0800 lvl=eror msg="heartbeat timeout, terminating session" obj=tunnels.session obj=csess id=384c0c291cb2 clientid=4be5207282faf00789e07c9ded6beb0c
+t=2026-01-20T14:23:18+0800 lvl=eror msg="session closed, starting reconnect loop" obj=tunnels.session obj=csess id=f8b2bc8f88b6 err="session closed"
+t=2026-01-20T14:23:28+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-01-20T14:23:38+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-01-20T14:23:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-01-20T14:23:55+0800 lvl=info msg="client session established" obj=tunnels.session
+t=2026-01-20T14:23:55+0800 lvl=info msg="tunnel session started" obj=tunnels.session
+t=2026-01-20T14:30:29+0800 lvl=info msg="join connections" obj=join id=896ba3d6a07d l=127.0.0.1:443 r=61.221.225.123:59614
+t=2026-01-20T14:30:29+0800 lvl=info msg="join connections" obj=join id=862a4b865afc l=127.0.0.1:443 r=61.221.225.123:59614
+t=2026-01-20T14:30:30+0800 lvl=info msg="join connections" obj=join id=5f76ec5d4a07 l=127.0.0.1:443 r=118.163.203.107:55040
+t=2026-01-20T14:30:51+0800 lvl=info msg="join connections" obj=join id=521a71e19642 l=127.0.0.1:443 r=120.107.180.44:52539
+t=2026-01-20T14:30:52+0800 lvl=info msg="join connections" obj=join id=46cc1b6a51e0 l=127.0.0.1:443 r=120.107.180.44:52539
+t=2026-01-20T14:31:53+0800 lvl=info msg="join connections" obj=join id=db444a87f140 l=127.0.0.1:443 r=147.92.179.116:30354
+t=2026-01-20T14:33:04+0800 lvl=info msg="join connections" obj=join id=538dadfb5967 l=127.0.0.1:443 r=120.107.180.13:1217
+t=2026-01-20T14:33:04+0800 lvl=info msg="join connections" obj=join id=2795d6b365e1 l=127.0.0.1:443 r=120.107.180.13:1217
+t=2026-01-20T14:34:48+0800 lvl=info msg="join connections" obj=join id=6beb0d06ce86 l=127.0.0.1:443 r=120.107.180.13:1217
+t=2026-01-20T14:39:03+0800 lvl=info msg="join connections" obj=join id=0407b2785d25 l=127.0.0.1:443 r=120.107.180.13:1217
+t=2026-01-20T14:40:31+0800 lvl=info msg="join connections" obj=join id=a4a05f9af8a6 l=127.0.0.1:443 r=147.92.149.166:56154
+t=2026-01-20T14:40:45+0800 lvl=info msg="join connections" obj=join id=cbd26cd6698d l=127.0.0.1:443 r=147.92.149.166:57520
+t=2026-01-20T14:41:20+0800 lvl=info msg="join connections" obj=join id=2dffdfbcbbb2 l=127.0.0.1:443 r=147.92.149.166:32778
+t=2026-01-20T14:48:13+0800 lvl=info msg="join connections" obj=join id=c9fce9e5eeba l=127.0.0.1:443 r=120.107.180.13:12149
+t=2026-01-20T14:50:50+0800 lvl=info msg="join connections" obj=join id=0cd3d14c5ae8 l=127.0.0.1:443 r=120.107.180.13:6098
+t=2026-01-20T14:51:04+0800 lvl=info msg="join connections" obj=join id=e595fcbe8c0d l=127.0.0.1:443 r=147.92.150.196:52426
+t=2026-01-20T14:51:24+0800 lvl=info msg="join connections" obj=join id=2e537d43c309 l=127.0.0.1:443 r=60.248.51.151:10702
+t=2026-01-20T14:51:24+0800 lvl=info msg="join connections" obj=join id=5422cbeb7153 l=127.0.0.1:443 r=60.248.51.151:10702
+t=2026-01-20T14:52:01+0800 lvl=info msg="join connections" obj=join id=c3394ada80fd l=127.0.0.1:443 r=147.92.149.166:48588
+t=2026-01-20T14:55:59+0800 lvl=info msg="join connections" obj=join id=e423b2bdeedc l=127.0.0.1:443 r=60.248.51.151:10702
+t=2026-01-20T14:56:49+0800 lvl=info msg="join connections" obj=join id=7183316be8f8 l=127.0.0.1:443 r=120.107.180.13:1506
+t=2026-01-20T15:00:06+0800 lvl=warn msg="failed to open private leg" id=a08741ab57fd privaddr=localhost:443 err="dial tcp 127.0.0.1:443: connect: connection refused"
+t=2026-01-20T15:01:21+0800 lvl=warn msg="failed to open private leg" id=60c5112e3c85 privaddr=localhost:443 err="dial tcp 127.0.0.1:443: connect: connection refused"
+t=2026-01-20T15:02:12+0800 lvl=warn msg="failed to open private leg" id=4d3e5a5fac0d privaddr=localhost:443 err="dial tcp 127.0.0.1:443: connect: connection refused"
+t=2026-01-20T15:02:14+0800 lvl=warn msg="failed to open private leg" id=a1dd75f3349e privaddr=localhost:443 err="dial tcp 127.0.0.1:443: connect: connection refused"
+t=2026-01-20T15:03:26+0800 lvl=warn msg="failed to open private leg" id=eaa85805424a privaddr=localhost:443 err="dial tcp 127.0.0.1:443: connect: connection refused"
+t=2026-01-20T15:03:27+0800 lvl=warn msg="failed to open private leg" id=f3e756140464 privaddr=localhost:443 err="dial tcp 127.0.0.1:443: connect: connection refused"
+t=2026-01-20T15:03:28+0800 lvl=warn msg="failed to open private leg" id=546dabf73f67 privaddr=localhost:443 err="dial tcp 127.0.0.1:443: connect: connection refused"
+t=2026-01-20T15:03:28+0800 lvl=warn msg="failed to open private leg" id=1810ee18e08b privaddr=localhost:443 err="dial tcp 127.0.0.1:443: connect: connection refused"
+t=2026-01-20T15:04:13+0800 lvl=info msg="join connections" obj=join id=1b3d0de9ab31 l=127.0.0.1:443 r=211.20.52.38:33544
+t=2026-01-20T15:08:03+0800 lvl=info msg="join connections" obj=join id=7844c4c02245 l=127.0.0.1:443 r=211.20.52.38:33544
+t=2026-01-20T15:08:07+0800 lvl=info msg="join connections" obj=join id=b320d90a742c l=127.0.0.1:443 r=60.248.51.151:46491
+t=2026-01-20T15:08:48+0800 lvl=info msg="join connections" obj=join id=a10380c10fe9 l=127.0.0.1:443 r=60.248.51.151:46491
+t=2026-01-20T15:09:03+0800 lvl=info msg="join connections" obj=join id=f68c4f292990 l=127.0.0.1:443 r=147.92.150.195:49070
+t=2026-01-20T15:10:25+0800 lvl=info msg="join connections" obj=join id=68da6fda1dda l=127.0.0.1:443 r=147.92.150.196:56738
+t=2026-01-20T15:11:11+0800 lvl=info msg="join connections" obj=join id=b889a96a3420 l=127.0.0.1:443 r=60.248.51.151:46491
+t=2026-01-20T15:11:30+0800 lvl=info msg="join connections" obj=join id=f554b0daa584 l=127.0.0.1:443 r=147.92.150.195:39402
+t=2026-01-20T15:41:10+0800 lvl=warn msg="failed to open private leg" id=df0c60b0a2ec privaddr=localhost:443 err="dial tcp 127.0.0.1:443: connect: connection refused"
+t=2026-01-20T15:42:14+0800 lvl=warn msg="failed to open private leg" id=211c715a5c9a privaddr=localhost:443 err="dial tcp 127.0.0.1:443: connect: connection refused"
+t=2026-01-20T15:42:21+0800 lvl=warn msg="failed to open private leg" id=55f6591e9528 privaddr=localhost:443 err="dial tcp 127.0.0.1:443: connect: connection refused"
+t=2026-01-20T15:47:45+0800 lvl=info msg="join connections" obj=join id=b4cc241ce6b5 l=127.0.0.1:443 r=60.248.51.153:10861
+t=2026-01-20T15:47:49+0800 lvl=info msg="join connections" obj=join id=6ef07072b0ad l=127.0.0.1:443 r=60.248.51.153:64217
+t=2026-01-20T15:47:58+0800 lvl=info msg="join connections" obj=join id=a7ba52f6bb99 l=127.0.0.1:443 r=60.248.51.154:10890
+t=2026-01-20T15:47:58+0800 lvl=info msg="join connections" obj=join id=5f15481e5d64 l=127.0.0.1:443 r=211.20.52.40:21031
+t=2026-01-20T15:49:05+0800 lvl=info msg="join connections" obj=join id=b6aa12001606 l=127.0.0.1:443 r=211.20.52.40:21031
+t=2026-01-20T15:51:39+0800 lvl=info msg="join connections" obj=join id=846fc767a5a8 l=127.0.0.1:443 r=120.107.180.13:1612
+t=2026-01-20T15:51:40+0800 lvl=info msg="join connections" obj=join id=4525e30e51a6 l=127.0.0.1:443 r=120.107.180.13:1612
+t=2026-01-20T15:52:03+0800 lvl=info msg="join connections" obj=join id=9a14cd54b50d l=127.0.0.1:443 r=147.92.150.196:44058
+t=2026-01-20T15:53:37+0800 lvl=info msg="join connections" obj=join id=cfa5b46bbe7b l=127.0.0.1:443 r=147.92.149.166:59158
+t=2026-01-20T15:54:21+0800 lvl=info msg="join connections" obj=join id=788861744a0a l=127.0.0.1:443 r=211.20.52.40:21031
+t=2026-01-20T15:54:40+0800 lvl=info msg="join connections" obj=join id=0430c14ccbc5 l=127.0.0.1:443 r=147.92.149.166:40466
+t=2026-01-20T15:55:02+0800 lvl=info msg="join connections" obj=join id=682364a720e3 l=127.0.0.1:443 r=147.92.149.166:42708
+t=2026-01-20T15:55:31+0800 lvl=info msg="join connections" obj=join id=8317a93d6558 l=127.0.0.1:443 r=120.107.180.13:1612
+t=2026-01-20T16:29:17+0800 lvl=info msg="join connections" obj=join id=0e1354fb3fe4 l=127.0.0.1:443 r=60.248.51.153:36113
+t=2026-01-20T16:37:16+0800 lvl=info msg="join connections" obj=join id=deddbe39ee53 l=127.0.0.1:443 r=211.20.52.38:44350
+t=2026-01-20T16:37:16+0800 lvl=info msg="join connections" obj=join id=937f17066eff l=127.0.0.1:443 r=211.20.52.38:44350
+t=2026-01-20T16:37:33+0800 lvl=info msg="join connections" obj=join id=ad062e6921a9 l=127.0.0.1:443 r=211.20.52.38:44350
+t=2026-01-20T16:37:36+0800 lvl=info msg="join connections" obj=join id=50432b25f09c l=127.0.0.1:443 r=211.20.52.38:44350
+t=2026-01-20T16:37:39+0800 lvl=info msg="join connections" obj=join id=605d748660e0 l=127.0.0.1:443 r=211.20.52.38:44350
+t=2026-01-20T16:40:11+0800 lvl=info msg="join connections" obj=join id=f461dd325314 l=127.0.0.1:443 r=[2401:e180:8de8:c115:e19c:50c8:253b:debc]:54878
+t=2026-01-20T16:40:11+0800 lvl=info msg="join connections" obj=join id=7b5ed516e324 l=127.0.0.1:443 r=[2401:e180:8de8:c115:e19c:50c8:253b:debc]:54878
+t=2026-01-20T16:40:12+0800 lvl=info msg="join connections" obj=join id=1a0014b5e715 l=127.0.0.1:443 r=[2401:e180:8de8:c115:e19c:50c8:253b:debc]:54879
+t=2026-01-20T16:40:19+0800 lvl=info msg="join connections" obj=join id=e41d0b40790d l=127.0.0.1:443 r=211.20.52.37:34437
+t=2026-01-20T16:41:37+0800 lvl=info msg="join connections" obj=join id=65bb40c049b1 l=127.0.0.1:443 r=211.20.52.37:34437
+t=2026-01-20T19:55:25+0800 lvl=info msg="update available" obj=updater
+t=2026-01-21T00:00:51+0800 lvl=info msg="join connections" obj=join id=35a1790ed6b3 l=127.0.0.1:443 r=147.92.150.195:40686
+t=2026-01-21T00:02:02+0800 lvl=info msg="join connections" obj=join id=d10815d59566 l=127.0.0.1:443 r=118.232.17.126:61407
+t=2026-01-21T00:02:02+0800 lvl=info msg="join connections" obj=join id=5aee70722373 l=127.0.0.1:443 r=118.232.17.126:61407
+t=2026-01-21T01:55:26+0800 lvl=info msg="update available" obj=updater
+t=2026-01-21T07:55:27+0800 lvl=info msg="update available" obj=updater
+t=2026-01-21T12:44:51+0800 lvl=info msg="join connections" obj=join id=0c120ebb0894 l=127.0.0.1:443 r=147.92.150.195:50244
+t=2026-01-21T13:49:56+0800 lvl=info msg="join connections" obj=join id=61bd674f8071 l=127.0.0.1:443 r=120.107.180.44:53501
+t=2026-01-21T13:50:35+0800 lvl=info msg="join connections" obj=join id=3be1266daf8b l=127.0.0.1:443 r=120.107.180.13:8544
+t=2026-01-21T13:50:35+0800 lvl=info msg="join connections" obj=join id=3c66bd1498c7 l=127.0.0.1:443 r=120.107.180.13:8544
+t=2026-01-21T13:52:10+0800 lvl=info msg="join connections" obj=join id=99b5967ba2a3 l=127.0.0.1:443 r=120.107.180.13:8544
+t=2026-01-21T13:55:28+0800 lvl=info msg="update available" obj=updater
+t=2026-01-21T13:57:44+0800 lvl=info msg="join connections" obj=join id=9425d7e9ea40 l=127.0.0.1:443 r=147.92.179.113:3722
+t=2026-01-21T13:57:55+0800 lvl=info msg="join connections" obj=join id=5290ef7570e4 l=127.0.0.1:443 r=[2402:7500:95b:a1c6:a0a8:3977:e095:9d9e]:58714
+t=2026-01-21T13:57:55+0800 lvl=info msg="join connections" obj=join id=057442ccd7eb l=127.0.0.1:443 r=[2402:7500:95b:a1c6:a0a8:3977:e095:9d9e]:58714
+t=2026-01-21T13:58:17+0800 lvl=info msg="join connections" obj=join id=aac85f4cddd1 l=127.0.0.1:443 r=[2401:e180:8dec:15ef:d13a:5a87:2ecf:27fa]:60646
+t=2026-01-21T13:58:17+0800 lvl=info msg="join connections" obj=join id=39ebd805265f l=127.0.0.1:443 r=[2401:e180:8dec:15ef:d13a:5a87:2ecf:27fa]:60646
+t=2026-01-21T14:01:30+0800 lvl=info msg="join connections" obj=join id=907d004982e4 l=127.0.0.1:443 r=[2401:e180:8dec:15ef:d13a:5a87:2ecf:27fa]:60678
+t=2026-01-21T14:07:48+0800 lvl=info msg="join connections" obj=join id=3f32bb44a212 l=127.0.0.1:443 r=[2401:e180:8dec:15ef:d13a:5a87:2ecf:27fa]:60731
+t=2026-01-21T14:12:34+0800 lvl=info msg="join connections" obj=join id=37493721560b l=127.0.0.1:443 r=[2401:e180:8dec:15ef:d13a:5a87:2ecf:27fa]:60731
+t=2026-01-21T14:15:07+0800 lvl=info msg="join connections" obj=join id=3719b80a70e1 l=127.0.0.1:443 r=[2401:e180:8dec:15ef:d13a:5a87:2ecf:27fa]:60731
+t=2026-01-21T14:17:46+0800 lvl=info msg="join connections" obj=join id=833ace2f5138 l=127.0.0.1:443 r=[2402:7500:95b:a1c6:a0a8:3977:e095:9d9e]:57990
+t=2026-01-21T14:17:46+0800 lvl=info msg="join connections" obj=join id=98e61f10cb96 l=127.0.0.1:443 r=[2402:7500:95b:a1c6:a0a8:3977:e095:9d9e]:57990
+t=2026-01-21T14:18:08+0800 lvl=info msg="join connections" obj=join id=7425da8c072f l=127.0.0.1:443 r=[2401:e180:8dec:15ef:4866:2846:66c7:9df7]:57204
+t=2026-01-21T14:18:08+0800 lvl=info msg="join connections" obj=join id=8550b338bf3e l=127.0.0.1:443 r=[2401:e180:8dec:15ef:4866:2846:66c7:9df7]:57204
+t=2026-01-21T14:18:09+0800 lvl=info msg="join connections" obj=join id=55e076b485d7 l=127.0.0.1:443 r=[2401:e180:8dec:15ef:4866:2846:66c7:9df7]:57208
+t=2026-01-21T14:18:10+0800 lvl=info msg="join connections" obj=join id=7fdef6362a7b l=127.0.0.1:443 r=120.107.180.25:57648
+t=2026-01-21T14:18:10+0800 lvl=info msg="join connections" obj=join id=4f1e2b5a0c7e l=127.0.0.1:443 r=120.107.180.25:57648
+t=2026-01-21T14:18:11+0800 lvl=info msg="join connections" obj=join id=a1905d26ac47 l=127.0.0.1:443 r=120.107.180.25:57649
+t=2026-01-21T14:24:55+0800 lvl=info msg="join connections" obj=join id=5d5580b88be5 l=127.0.0.1:443 r=[2401:e180:8dec:15ef:d13a:5a87:2ecf:27fa]:60813
+t=2026-01-21T15:07:38+0800 lvl=info msg="join connections" obj=join id=0d4507e41edc l=127.0.0.1:443 r=120.107.180.13:13876
+t=2026-01-21T19:55:28+0800 lvl=info msg="update available" obj=updater

@@ -6,11 +6,10 @@ import os
 
 class SQL:
     def __init__(self):
-        # 使用連線池，自動管理連線生命週期
         self._pool = pooling.MySQLConnectionPool(
             pool_name="rag_pool",
-            pool_size=32,              # 連線池大小
-            pool_reset_session=True,  # 每次取得連線時重置 session
+            pool_size=32,              
+            pool_reset_session=True,  
             host="mysql",
             user="E107",
             password='123',
@@ -30,7 +29,7 @@ class SQL:
         try:
             yield conn
         finally:
-            conn.close()  # 歸還到連線池，而非真正關閉
+            conn.close()
     
     def _init_database(self):
         """檢查 db 是否存在，不存在則建立"""

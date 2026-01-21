@@ -37,12 +37,21 @@ class PDFExtractor():
                     continue
             except Exception as e:
                 print(f"Extracting from file {file} failed: {e}")
-        token_splitter = TokenTextSplitter(
-                chunk_size=350,
-                chunk_overlap=64,
-                encoding_name="cl100k_base"
+        text_splitter = RecursiveCharacterTextSplitter(
+                chunk_size=500,
+                chunk_overlap=100,
+                is_separator_regex=True,
+                separators=[
+                    r"(?<=\.tw)\n",   # 優先：在 .tw 後切
+                    r"\n\n",          # 次優先：段落
+                    r"\n",            # 再次：換行
+                    r"(?<=[。！？])", # 中文句號
+                    r"(?<=[；，])",   # 中文標點
+                    r" ",             # 空格
+                    r"",              # 最後：逐字元
+                ]
         )
-        chunk = token_splitter.split_documents(documents)
+        chunk = text_splitter.split_documents(documents)
         for c in chunk:
             file_name = os.path.basename(c.metadata.get("source", "unknown"))
             print("\33[32m"+"file_name:"+file_name+"\033[0m")
@@ -84,12 +93,21 @@ class PDFExtractor():
                     else:
                         continue
             # docs = [d for d in documents if d.page_content and d.page_content.strip()]
-            token_splitter = TokenTextSplitter(
-                chunk_size=350,
-                chunk_overlap=64,
-                encoding_name="cl100k_base"
+            text_splitter = RecursiveCharacterTextSplitter(
+                chunk_size=500,
+                chunk_overlap=100,
+                is_separator_regex=True,
+                separators=[
+                    r"(?<=\.tw)\n",   # 優先：在 .tw 後切
+                    r"\n\n",          # 次優先：段落
+                    r"\n",            # 再次：換行
+                    r"(?<=[。！？])", # 中文句號
+                    r"(?<=[；，])",   # 中文標點
+                    r" ",             # 空格
+                    r"",              # 最後：逐字元
+                ]
             )
-            chunk = token_splitter.split_documents(documents)
+            chunk = text_splitter.split_documents(documents)
             # print("chunk length:", chunk)
             for c in chunk:
                 file_name = os.path.basename(c.metadata.get("source", "unknown"))

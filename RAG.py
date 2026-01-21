@@ -41,16 +41,26 @@ class RAG():
         self,
         model_name: str = "gpt-oss:20b",
         template: str = TEMPLATE,
-        top_k: int = 10
+        top_k: int = 5,
     ):
         self.template = template
         self.top_k = top_k
         self.model_name = model_name
-
+        
         self.prompt = ChatPromptTemplate.from_template(self.template)
 
-        self.embedding_model = HuggingFaceEmbeddings(model_name="BAAI/bge-m3")
-
+        # Embedding 使用 CPU，讓 GPU 記憶體留給 LLM
+        self.embedding_model = HuggingFaceEmbeddings(
+            model_name="BAAI/bge-m3",
+            model_kwargs={"device": "cuda"},
+            encode_kwargs={"normalize_embeddings": True}
+        )
+        
+        # 初始化這些屬性，避免 reload 時報錯
+        self.vector_store = None
+        self.retriever = None
+        self.retriever_combine = None
+        self.bm25_retriever = None
 
         if runnydocker():
             base_url = "http://ollama:11434"
@@ -64,28 +74,36 @@ class RAG():
     def reload_vector_store(self):
         """重新載入向量資料庫與檢索器"""
         
-        # 讀取 FAISS Index
+        
         if os.path.exists("./faiss_index"):
             self.vector_store = FAISS.load_local(
                 "./faiss_index", 
                 self.embedding_model, 
                 allow_dangerous_deserialization=True
             )
-            docs = list(self.vector_store.docstore._dict.values())
+            
+            # 取得文件數量，決定是否使用 BM25
+            doc_count = len(self.vector_store.docstore._dict)
+            print(f"📊 向量資料庫文件數量: {doc_count}")
+            
             self.retriever = self.vector_store.as_retriever(
                 search_kwargs={"k": self.top_k}
             )
-            bm25_retriever = BM25Retriever.from_documents(
-                docs,
-                k = 5
-            )
             
+            docs = list(self.vector_store.docstore._dict.values())
+            self.bm25_retriever = BM25Retriever.from_documents(
+                    docs,
+                    k = 5
+                )
+               
             self.retriever_combine = EnsembleRetriever(
-                        retrievers=[bm25_retriever, self.retriever],
-                        weights=[0.5,0.5]
-                    )
+                            retrievers=[self.bm25_retriever, self.retriever],
+                            weights=[0.5, 0.5]
+                  )
         else:
+            self.bm25_retriever = None
             self.retriever = None
+            self.retriever_combine = None
 
         if self.retriever:
             self.chain = (
