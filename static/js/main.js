@@ -110,6 +110,35 @@ function askQuestion() {
                 }
                 resultBox.appendChild(container);
                 isChatLoading = false;
+            } else if (data && data.type === 'file') {
+                // 建立檔案按鈕列表
+                resultBox.innerHTML = '';
+                const container = document.createElement('div');
+                container.style.display = 'flex';
+                container.style.flexDirection = 'column';
+                container.style.gap = '8px';
+
+                if (!data.items || data.items.length === 0) {
+                    container.textContent = '目前沒有任何資料';
+                } else {
+                    data.items.forEach(filename => {
+                        const btnEl = document.createElement('button');
+                        btnEl.textContent = `${filename.substring(0, 60)}${filename.length > 60 ? '...' : ''}`;
+                        btnEl.style.padding = '8px 12px';
+                        btnEl.style.border = '1px solid #3498db';
+                        btnEl.style.borderRadius = '8px';
+                        btnEl.style.background = '#fff';
+                        btnEl.style.color = '#3498db';
+                        btnEl.style.cursor = 'pointer';
+                        btnEl.style.textAlign = 'left';
+                        btnEl.onmouseover = () => { btnEl.style.background = '#3498db'; btnEl.style.color = '#fff'; };
+                        btnEl.onmouseout = () => { btnEl.style.background = '#fff'; btnEl.style.color = '#3498db'; };
+                        btnEl.onclick = () => fetchFilefast(filename);
+                        container.appendChild(btnEl);
+                    });
+                }
+                resultBox.appendChild(container);
+                isChatLoading = false;
             } else {
                 // 一般文字回應，解析 Markdown
                 resultBox.innerHTML = marked.parse(text);
@@ -118,6 +147,21 @@ function askQuestion() {
         })
         .catch(err => { resultBox.innerText = "發生錯誤: " + err; })
         .finally(() => { btn.disabled = false; });
+}
+
+function fetchFilefast(filename) {
+  const ext = (filename.split('.').pop() || '').toLowerCase();
+  if (ext !== 'pdf' && ext !== 'txt') {
+    loadingDiv.textContent = `不支援的檔案類型: ${filename}`;
+    return;
+  }
+
+  // 2) 組 URL（永遠 encode）
+  const url = `/preview?filename=${encodeURIComponent(filename)}`;
+
+  // 3) PDF：新分頁開啟
+    window.open(url, '_blank', 'noopener,noreferrer'); // 安全性較佳
+    loadingDiv.textContent = `已開啟預覽: ${filename}`;
 }
 
 // 快速提問區的 check 查詢
@@ -328,8 +372,42 @@ function sendMessage() {
             isChatLoading = false;
             loadingDiv.appendChild(container);
             loadingDiv.classList.add('markdown-body');
+        } else if (data && data.type === 'file') {
+            loadingDiv.innerHTML = '';
+            const container = document.createElement('div');
+            container.style.display = 'flex';
+            container.style.flexDirection = 'column';
+            container.style.gap = '8px';
+
+            if (!data.items || data.items.length === 0) {
+                container.textContent = '目前沒有任何資料';
+            } else {
+                data.items.forEach(filename => {
+                    const btn = document.createElement('button');
+
+                    // 檔名太長截斷顯示
+                    btn.textContent = `${filename.substring(0, 60)}${filename.length > 60 ? '...' : ''}`;
+
+                    btn.style.padding = '8px 12px';
+                    btn.style.border = '1px solid #3498db';
+                    btn.style.borderRadius = '8px';
+                    btn.style.background = '#fff';
+                    btn.style.color = '#3498db';
+                    btn.style.cursor = 'pointer';
+                    btn.style.textAlign = 'left';
+                    btn.onmouseover = () => { btn.style.background = '#3498db'; btn.style.color = '#fff'; };
+                    btn.onmouseout = () => { btn.style.background = '#fff'; btn.style.color = '#3498db'; };
+                    btn.onclick = () => fetchFile(filename);
+
+                    container.appendChild(btn);
+                });
+            }
+            isChatLoading = false;
+            loadingDiv.appendChild(container);
+            loadingDiv.classList.add('markdown-body');
         } else {
             // 一般文字回應，解析 Markdown
+            
             isChatLoading = false;
             loadingDiv.innerHTML = marked.parse(text);
             loadingDiv.classList.add('markdown-body');
@@ -340,6 +418,68 @@ function sendMessage() {
         loadingDiv.textContent = "錯誤: " + err;
     });
 }
+
+function fetchFile(filename) {
+  const loadingDiv = addMessage('正在載入檔案...', 'bot');
+
+  // 1) 基本檢查：只允許 .pdf / .txt
+  const ext = (filename.split('.').pop() || '').toLowerCase();
+  if (ext !== 'pdf' && ext !== 'txt') {
+    loadingDiv.textContent = `不支援的檔案類型: ${filename}`;
+    return;
+  }
+
+  // 2) 組 URL（永遠 encode）
+  const url = `/preview?filename=${encodeURIComponent(filename)}`;
+
+  // 3) PDF：新分頁開啟
+    window.open(url, '_blank', 'noopener,noreferrer'); // 安全性較佳
+    loadingDiv.textContent = `已開啟預覽: ${filename}`;
+
+  
+
+  // 4) TXT：抓內容並用 textContent 顯示（避免 innerHTML）
+//   fetch(url, { method: 'GET' })
+//     .then(res => {
+//       if (!res.ok) throw new Error('檔案取得失敗');
+//       // 可選：檢查 Content-Type 是否 text/plain
+//       const ct = res.headers.get('content-type') || '';
+//       if (!ct.includes('text/plain')) {
+//         throw new Error(`回應型態不是 text/plain：${ct}`);
+//       }
+//       return res.text();
+//     })
+//     .then(text => {
+//       // 標題
+//       const title = document.createElement('div');
+//       title.textContent = `📄 ${filename}`;
+//       title.style.fontWeight = '700';
+
+//       // 內容
+//       const pre = document.createElement('pre');
+//       pre.style.whiteSpace = 'pre-wrap';
+//       pre.style.wordWrap = 'break-word';
+//       pre.style.background = '#080000';
+//       pre.style.padding = '10px';
+//       pre.style.borderRadius = '8px';
+//       pre.style.maxHeight = '400px';
+//       pre.style.overflowY = 'auto';
+//       pre.textContent = text; // 重要：用 textContent，避免 XSS
+
+//       // 清空並塞入
+//       loadingDiv.textContent = '';
+//       loadingDiv.appendChild(title);
+//       loadingDiv.appendChild(pre);
+
+//       loadingDiv.classList.add('markdown-body');
+//       scrollToBottom();
+//     })
+//     .catch(err => {
+//       loadingDiv.textContent = `錯誤: ${err.message || err}`;
+//     });
+}
+
+
 
 function fetchSearchId(id) {
     const loadingDiv = addMessage('查詢中...', 'bot');

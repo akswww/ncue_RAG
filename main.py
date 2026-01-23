@@ -1,5 +1,5 @@
 import os
-from flask import Flask, request, render_template,abort, jsonify
+from flask import Flask, request, render_template,abort, jsonify, send_from_directory
 from RAG import RAG
 from pdf import PDFExtractor
 from vector import RAGVectorDB
@@ -191,10 +191,15 @@ def question_api():
     if not question:
         return "Question is required."
     # if(question == "!check"):
-    #     data = sql.list_all()
-    #     return jsonify({"type": "list", "items": data})
-    # else:
-    answer = rag.chain.invoke(question)
+        # data = sql.list_all()
+        # return jsonify({"type": "list", "items": data})
+    if (question == "!filelist"):
+        folder_path = "./filelist"
+        files = os.listdir(folder_path)
+        print(files)
+        return jsonify({"type": "file", "items": files})
+    else:
+        answer = rag.chain.invoke(question)
         # sql.add_qa(question, answer) 
     return answer
 
@@ -205,12 +210,28 @@ def search_id():
     根據 id 查詢詳細資料
     """
     qa_id = request.form.get("id")
-    if not qa_id:
-        return "ID is required."
+    # if not qa_id:
+    #     return "ID is required."
     # result = sql.get_by_id(int(qa_id))
     # if result:
     #     return f"**問題：** {result['question']}\n\n**答案：** {result['answer']}"
     # return "找不到該筆資料"
+
+@app.route("/preview", methods=["GET"])
+def preview_file():
+    """
+    預覽 filelist 資料夾中的檔案（不下載）
+    """
+    filename = request.args.get("filename")
+    if not filename:
+        return "Filename is required.", 400
+    folder_path = "./filelist"
+    # 安全檢查：防止路徑遍歷攻擊
+    safe_filename = os.path.basename(filename)
+    file_path = os.path.join(folder_path, safe_filename)
+    if not os.path.exists(file_path):
+        return "File not found.", 404
+    return send_from_directory(folder_path, safe_filename, as_attachment=False)
 
 @app.route("/callback", methods=['POST'])
 def callback():
