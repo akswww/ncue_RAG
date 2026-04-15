@@ -7,6 +7,7 @@
 // ==========================================
 
 let isChatLoading = false;
+const currentUserId = getUserId();
 
 function uploadFile() {
     let fileInput = document.getElementById("fileInput");
@@ -69,7 +70,7 @@ function askQuestion() {
 
     let formData = new FormData();
     formData.append("question", question);
-
+    formData.append("user_id", currentUserId);
     fetch("/question", { method: "POST", body: formData })
         .then(res => res.text())
         .then(text => {
@@ -326,7 +327,7 @@ function sendMessage() {
     // 3. 呼叫後端 API
     let formData = new FormData();
     formData.append("question", text);
-
+    formData.append("user_id", currentUserId);
     fetch("/question", {
         method: "POST",
         body: formData
@@ -516,4 +517,19 @@ function addMessage(text, sender) {
 
 function scrollToBottom() {
     messageContainer.scrollTop = messageContainer.scrollHeight;
+}
+
+function getUserId() {
+    const STORAGE_KEY = 'rag_web_user_id';
+    let userId = localStorage.getItem(STORAGE_KEY);
+    
+    if (!userId) {
+        // 生成 UUID (相容性寫法)
+        userId = crypto.randomUUID ? crypto.randomUUID() : 'user_' + Date.now();
+        localStorage.setItem(STORAGE_KEY, userId);
+        console.log("🆕 歡迎新用戶，ID:", userId);
+    } else {
+        console.log("👋 歡迎回來，ID:", userId);
+    }
+    return userId;
 }

@@ -57,11 +57,24 @@ class SQL:
                             create_time DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '建立時間',
                             question TEXT NOT NULL COMMENT '問題欄位',
                             answer TEXT NOT NULL COMMENT '回答欄位'
-                        ) COMMENT '問答資料表'
+                        ) COMMENT '問答歷史資料表查詢'
                     """)
                     print("表格 qa_table 已建立")
-                else:
-                    print("表格 qa_table 已存在")
+                cur.execute("SHOW TABLES LIKE 'qa_history'")
+                if cur.fetchone() is None:
+                    cur.execute("""
+                                CREATE TABLE qa_history (
+                                    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+                                    user_key VARCHAR(128) NOT NULL,
+                                    channel VARCHAR(32) NOT NULL,
+                                    question TEXT NOT NULL,
+                                    answer MEDIUMTEXT NOT NULL,
+                                    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                                    INDEX idx_user_time (user_key, created_at)
+                                    ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci COMMENT='用戶問答歷史記錄表';
+                                """)
+                    print("表格 qa_history 已建立")
+                print("資料表檢查完成")
     
     def add_qa(self, question: str, answer: str) -> str:
         """新增一筆，回傳 id + question"""
@@ -116,4 +129,27 @@ class SQL:
         with self._get_connection() as conn:
             with conn.cursor(dictionary=True) as cur:
                 cur.execute(sql)
+                return cur.fetchall()
+            
+    # 新增用戶問答歷史記錄
+    def add_history(self, user_key: str, channel: str, question: str, answer: str) -> int:
+        """新增用戶問答歷史記錄，回傳影響筆數"""
+        sql = "INSERT INTO qa_history (user_key, channel, question, answer) VALUES (%s, %s, %s, %s)"
+        with self._get_connection() as conn:
+            with conn.cursor() as cur:
+                cur.execute(sql, (user_key, channel, question, answer))
+                return cur.rowcount
+    
+    def get_history_by_user(self, user_key: str, limit: int = 3) -> List[Dict[str, Any]]:
+        """取得用戶的問答歷史記錄"""
+        sql = """
+        SELECT id, user_key, channel, question, answer, created_at
+        FROM qa_history
+        WHERE user_key=%s
+        ORDER BY created_at DESC
+        LIMIT %s
+        """
+        with self._get_connection() as conn:
+            with conn.cursor(dictionary=True) as cur:
+                cur.execute(sql, (user_key, limit))
                 return cur.fetchall()

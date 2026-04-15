@@ -49,7 +49,7 @@ app.config["ALLOWED_EXTENSIONS"] = [".pdf", ".txt"]
 configuration = Configuration(access_token='WyN8y9WoPBoD3xA7fNQlvI2i2HoTID3ijsuL2FveaMaX9vCIUMtGd8590BTPH76b2GmXZOH8lK3P9kNr6gIZM5JRirCoIhZlxjgKE1gxW9fB7OWdUdlkg0jvVQjtr6oyy84c+LUXdcyXg5YvyCZPOAdB04t89/1O/w1cDnyilFU=')
 handler = WebhookHandler('f66dcd3fbe7b4e6b6b38a3bb20f270d1')
 pending_files = []
-# sql = SQL()
+sql = SQL()       
 
 
 if os.path.exists("./faiss_index"):
@@ -186,21 +186,26 @@ def question_api():
     根據使用者提問，回傳 RAG 答案
     """
     
-
     question = request.form.get("question")
+    user_id = request.form.get("user_id")
+    
     if not question:
         return "Question is required."
-    # if(question == "!check"):
-        # data = sql.list_all()
-        # return jsonify({"type": "list", "items": data})
-    if (question == "!filelist"):
+    if(question == "!check"):
+        data = sql.list_all()
+        return jsonify({"type": "list", "items": data})
+    elif (question == "!filelist"):
         folder_path = "./filelist"
         files = os.listdir(folder_path)
-        print(files)
         return jsonify({"type": "file", "items": files})
     else:
+        original_question = question
+        history = sql.get_history_by_user(user_id)
+        if history: 
+            question = rag.get_standalone_question(question, history)
         answer = rag.chain.invoke(question)
-        # sql.add_qa(question, answer) 
+        sql.add_qa(question, answer)
+        sql.add_history(user_id, "web", original_question, answer)
     return answer
 
 
@@ -210,12 +215,12 @@ def search_id():
     根據 id 查詢詳細資料
     """
     qa_id = request.form.get("id")
-    # if not qa_id:
-    #     return "ID is required."
-    # result = sql.get_by_id(int(qa_id))
-    # if result:
-    #     return f"**問題：** {result['question']}\n\n**答案：** {result['answer']}"
-    # return "找不到該筆資料"
+    if not qa_id:
+        return "ID is required."
+    result = sql.get_by_id(int(qa_id))
+    if result:
+        return f"**問題：** {result['question']}\n\n**答案：** {result['answer']}"
+    return "找不到該筆資料"
 
 @app.route("/preview", methods=["GET"])
 def preview_file():

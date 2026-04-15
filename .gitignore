@@ -5,3 +5,5 @@ certs/
 filelist/
 ollama_data/
 database/
+nginx.conf
+flask.log

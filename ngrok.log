@@ -143,3 +143,480 @@ t=2026-01-23T07:55:33+0800 lvl=info msg="update available" obj=updater
 t=2026-01-23T13:55:34+0800 lvl=info msg="update available" obj=updater
 t=2026-01-23T19:55:35+0800 lvl=info msg="update available" obj=updater
 t=2026-01-23T20:44:55+0800 lvl=warn msg="failed to open private leg" id=e1c3d93a70dd privaddr=localhost:443 err="dial tcp 127.0.0.1:443: connect: connection refused"
+t=2026-01-24T01:29:57+0800 lvl=warn msg="failed to open private leg" id=74579fe5150c privaddr=localhost:443 err="dial tcp 127.0.0.1:443: connect: connection refused"
+t=2026-01-24T01:35:46+0800 lvl=warn msg="failed to open private leg" id=be1d6f21650a privaddr=localhost:443 err="dial tcp 127.0.0.1:443: connect: connection refused"
+t=2026-01-24T01:55:35+0800 lvl=info msg="update available" obj=updater
+t=2026-01-24T07:55:36+0800 lvl=info msg="update available" obj=updater
+t=2026-01-24T13:49:51+0800 lvl=eror msg="session closed, starting reconnect loop" obj=tunnels.session obj=csess id=f8b2bc8f88b6 err="read EOF from remote peer"
+t=2026-01-24T13:49:55+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="internal server error\r\n\r\nERR_NGROK_802\r\n"
+t=2026-01-24T13:49:59+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="internal server error\r\n\r\nERR_NGROK_802\r\n"
+t=2026-01-24T13:50:04+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="internal server error\r\n\r\nERR_NGROK_802\r\n"
+t=2026-01-24T13:50:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="internal server error\r\n\r\nERR_NGROK_802\r\n"
+t=2026-01-24T13:50:16+0800 lvl=eror msg="heartbeat timeout, terminating session" obj=tunnels.session obj=csess id=787673ca77a4 clientid=4be5207282faf00789e07c9ded6beb0c
+t=2026-01-24T13:50:17+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="internal server error\r\n\r\nERR_NGROK_802\r\n"
+t=2026-01-24T13:50:25+0800 lvl=info msg="client session established" obj=tunnels.session
+t=2026-01-24T13:50:25+0800 lvl=info msg="tunnel session started" obj=tunnels.session
+t=2026-01-24T13:55:37+0800 lvl=info msg="update available" obj=updater
+t=2026-01-24T16:10:19+0800 lvl=eror msg="session closed, starting reconnect loop" obj=tunnels.session obj=csess id=f8b2bc8f88b6 err="read EOF from remote peer"
+t=2026-01-24T16:10:23+0800 lvl=info msg="client session established" obj=tunnels.session
+t=2026-01-24T16:10:23+0800 lvl=info msg="tunnel session started" obj=tunnels.session
+t=2026-01-24T16:10:40+0800 lvl=eror msg="heartbeat timeout, terminating session" obj=tunnels.session obj=csess id=b8d8853df41c clientid=4be5207282faf00789e07c9ded6beb0c
+t=2026-01-24T19:55:37+0800 lvl=info msg="update available" obj=updater
+t=2026-01-25T01:55:38+0800 lvl=info msg="update available" obj=updater
+t=2026-01-25T07:55:39+0800 lvl=info msg="update available" obj=updater
+t=2026-01-25T13:55:40+0800 lvl=info msg="update available" obj=updater
+t=2026-01-25T19:55:41+0800 lvl=info msg="update available" obj=updater
+t=2026-01-26T01:30:25+0800 lvl=warn msg="failed to open private leg" id=fc8498f1ebad privaddr=localhost:443 err="dial tcp 127.0.0.1:443: connect: connection refused"
+t=2026-01-26T01:55:42+0800 lvl=info msg="update available" obj=updater
+t=2026-01-26T07:55:43+0800 lvl=info msg="update available" obj=updater
+t=2026-01-26T13:55:44+0800 lvl=info msg="update available" obj=updater
+t=2026-01-26T17:16:40+0800 lvl=info msg="join connections" obj=join id=0f2d3ed1b398 l=127.0.0.1:443 r=60.248.51.155:32341
+t=2026-01-26T17:16:40+0800 lvl=info msg="join connections" obj=join id=5547d121b2c5 l=127.0.0.1:443 r=60.248.51.155:32341
+t=2026-01-26T17:24:31+0800 lvl=info msg="join connections" obj=join id=51505049fab2 l=127.0.0.1:443 r=60.248.51.155:36206
+t=2026-01-26T17:26:06+0800 lvl=info msg="join connections" obj=join id=358b2b0c4188 l=127.0.0.1:443 r=60.248.51.155:36206
+t=2026-01-26T17:26:15+0800 lvl=info msg="join connections" obj=join id=5d137793bab3 l=127.0.0.1:443 r=60.248.51.155:36206
+t=2026-01-26T17:32:26+0800 lvl=info msg="join connections" obj=join id=da8d61223331 l=127.0.0.1:443 r=211.20.52.40:12593
+t=2026-01-26T17:37:03+0800 lvl=info msg="join connections" obj=join id=aa448fcf3cf1 l=127.0.0.1:443 r=211.20.52.40:12593
+t=2026-01-26T18:09:27+0800 lvl=info msg="join connections" obj=join id=ea1556c42ec9 l=127.0.0.1:443 r=147.92.179.107:37862
+t=2026-01-26T18:09:46+0800 lvl=info msg="join connections" obj=join id=3bbb14773e34 l=127.0.0.1:443 r=211.20.52.38:23675
+t=2026-01-26T18:09:46+0800 lvl=info msg="join connections" obj=join id=daeddb9e578d l=127.0.0.1:443 r=211.20.52.38:23675
+t=2026-01-26T18:09:47+0800 lvl=info msg="join connections" obj=join id=34e072356acd l=127.0.0.1:443 r=211.20.52.40:31473
+t=2026-01-26T19:55:45+0800 lvl=info msg="update available" obj=updater
+t=2026-01-27T01:55:45+0800 lvl=info msg="update available" obj=updater
+t=2026-01-27T07:55:46+0800 lvl=info msg="update available" obj=updater
+t=2026-01-27T13:55:47+0800 lvl=info msg="update available" obj=updater
+t=2026-01-27T19:55:48+0800 lvl=info msg="update available" obj=updater
+t=2026-01-28T01:55:49+0800 lvl=info msg="update available" obj=updater
+t=2026-01-28T07:55:50+0800 lvl=info msg="update available" obj=updater
+t=2026-01-28T13:55:51+0800 lvl=info msg="update available" obj=updater
+t=2026-01-28T19:55:52+0800 lvl=info msg="update available" obj=updater
+t=2026-01-29T01:55:53+0800 lvl=info msg="update available" obj=updater
+t=2026-01-29T07:55:53+0800 lvl=info msg="update available" obj=updater
+t=2026-01-29T13:55:54+0800 lvl=info msg="update available" obj=updater
+t=2026-01-29T19:55:55+0800 lvl=info msg="update available" obj=updater
+t=2026-01-30T01:55:55+0800 lvl=info msg="update available" obj=updater
+t=2026-01-30T07:55:56+0800 lvl=info msg="update available" obj=updater
+t=2026-01-30T13:55:57+0800 lvl=info msg="update available" obj=updater
+t=2026-01-30T19:55:58+0800 lvl=info msg="update available" obj=updater
+t=2026-01-31T01:55:58+0800 lvl=info msg="update available" obj=updater
+t=2026-01-31T07:55:59+0800 lvl=info msg="update available" obj=updater
+t=2026-01-31T13:56:00+0800 lvl=info msg="update available" obj=updater
+t=2026-01-31T19:56:00+0800 lvl=info msg="update available" obj=updater
+t=2026-02-01T01:56:01+0800 lvl=info msg="update available" obj=updater
+t=2026-02-01T07:56:02+0800 lvl=info msg="update available" obj=updater
+t=2026-02-01T13:56:03+0800 lvl=info msg="update available" obj=updater
+t=2026-02-01T19:56:03+0800 lvl=info msg="update available" obj=updater
+t=2026-02-02T01:56:04+0800 lvl=info msg="update available" obj=updater
+t=2026-02-02T07:56:05+0800 lvl=info msg="update available" obj=updater
+t=2026-02-02T11:34:29+0800 lvl=info msg="join connections" obj=join id=91f10696a310 l=127.0.0.1:443 r=147.92.179.119:38180
+t=2026-02-02T12:07:17+0800 lvl=info msg="join connections" obj=join id=3a4100f68e7f l=127.0.0.1:443 r=[2401:e180:88b3:2fc1:3490:3a42:34f3:5c82]:55219
+t=2026-02-02T12:07:17+0800 lvl=info msg="join connections" obj=join id=6a1670aae868 l=127.0.0.1:443 r=[2401:e180:88b3:2fc1:3490:3a42:34f3:5c82]:55219
+t=2026-02-02T12:07:18+0800 lvl=info msg="join connections" obj=join id=708d4800787e l=127.0.0.1:443 r=[2401:e180:88b3:2fc1:3490:3a42:34f3:5c82]:55222
+t=2026-02-02T13:56:05+0800 lvl=info msg="update available" obj=updater
+t=2026-02-02T19:56:06+0800 lvl=info msg="update available" obj=updater
+t=2026-02-03T01:56:07+0800 lvl=info msg="update available" obj=updater
+t=2026-02-03T07:56:08+0800 lvl=info msg="update available" obj=updater
+t=2026-02-03T13:56:09+0800 lvl=info msg="update available" obj=updater
+t=2026-02-03T19:56:10+0800 lvl=info msg="update available" obj=updater
+t=2026-02-04T01:56:10+0800 lvl=info msg="update available" obj=updater
+t=2026-02-04T07:56:11+0800 lvl=info msg="update available" obj=updater
+t=2026-02-04T13:56:12+0800 lvl=info msg="update available" obj=updater
+t=2026-02-04T19:56:13+0800 lvl=info msg="update available" obj=updater
+t=2026-02-05T01:56:14+0800 lvl=info msg="update available" obj=updater
+t=2026-02-05T07:56:14+0800 lvl=info msg="update available" obj=updater
+t=2026-02-05T13:56:15+0800 lvl=info msg="update available" obj=updater
+t=2026-02-05T19:56:16+0800 lvl=info msg="update available" obj=updater
+t=2026-02-06T01:56:16+0800 lvl=info msg="update available" obj=updater
+t=2026-02-06T07:56:17+0800 lvl=info msg="update available" obj=updater
+t=2026-02-06T13:56:18+0800 lvl=info msg="update available" obj=updater
+t=2026-02-06T19:56:18+0800 lvl=info msg="update available" obj=updater
+t=2026-02-07T01:56:19+0800 lvl=info msg="update available" obj=updater
+t=2026-02-07T07:56:20+0800 lvl=info msg="update available" obj=updater
+t=2026-02-07T13:56:21+0800 lvl=info msg="update available" obj=updater
+t=2026-02-07T19:56:21+0800 lvl=info msg="update available" obj=updater
+t=2026-02-08T01:56:22+0800 lvl=info msg="update available" obj=updater
+t=2026-02-08T07:56:23+0800 lvl=info msg="update available" obj=updater
+t=2026-02-08T13:56:23+0800 lvl=info msg="update available" obj=updater
+t=2026-02-08T19:56:24+0800 lvl=info msg="update available" obj=updater
+t=2026-02-09T01:56:25+0800 lvl=info msg="update available" obj=updater
+t=2026-02-09T07:56:26+0800 lvl=info msg="update available" obj=updater
+t=2026-02-09T13:56:26+0800 lvl=info msg="update available" obj=updater
+t=2026-02-09T19:56:27+0800 lvl=info msg="update available" obj=updater
+t=2026-02-10T01:56:28+0800 lvl=info msg="update available" obj=updater
+t=2026-02-10T07:56:28+0800 lvl=info msg="update available" obj=updater
+t=2026-02-10T13:56:29+0800 lvl=info msg="update available" obj=updater
+t=2026-02-10T19:56:30+0800 lvl=info msg="update available" obj=updater
+t=2026-02-11T01:56:31+0800 lvl=info msg="update available" obj=updater
+t=2026-02-11T07:56:31+0800 lvl=info msg="update available" obj=updater
+t=2026-02-11T13:56:32+0800 lvl=info msg="update available" obj=updater
+t=2026-02-11T19:56:33+0800 lvl=info msg="update available" obj=updater
+t=2026-02-12T01:56:34+0800 lvl=info msg="update available" obj=updater
+t=2026-02-12T07:56:34+0800 lvl=info msg="update available" obj=updater
+t=2026-02-12T13:56:35+0800 lvl=info msg="update available" obj=updater
+t=2026-02-12T19:56:36+0800 lvl=info msg="update available" obj=updater
+t=2026-02-13T00:08:03+0800 lvl=eror msg="session closed, starting reconnect loop" obj=tunnels.session obj=csess id=f8b2bc8f88b6 err="read EOF from remote peer"
+t=2026-02-13T00:08:07+0800 lvl=info msg="client session established" obj=tunnels.session
+t=2026-02-13T00:08:07+0800 lvl=info msg="tunnel session started" obj=tunnels.session
+t=2026-02-13T00:08:08+0800 lvl=eror msg="heartbeat timeout, terminating session" obj=tunnels.session obj=csess id=a0d185469683 clientid=4be5207282faf00789e07c9ded6beb0c
+t=2026-02-13T01:56:37+0800 lvl=info msg="update available" obj=updater
+t=2026-02-13T07:56:37+0800 lvl=info msg="update available" obj=updater
+t=2026-02-13T13:56:38+0800 lvl=info msg="update available" obj=updater
+t=2026-02-13T19:56:39+0800 lvl=info msg="update available" obj=updater
+t=2026-02-14T01:56:39+0800 lvl=info msg="update available" obj=updater
+t=2026-02-14T07:56:40+0800 lvl=info msg="update available" obj=updater
+t=2026-02-14T13:56:41+0800 lvl=info msg="update available" obj=updater
+t=2026-02-14T19:56:42+0800 lvl=info msg="update available" obj=updater
+t=2026-02-15T01:56:42+0800 lvl=info msg="update available" obj=updater
+t=2026-02-15T07:56:43+0800 lvl=info msg="update available" obj=updater
+t=2026-02-15T13:56:44+0800 lvl=info msg="update available" obj=updater
+t=2026-02-15T19:56:44+0800 lvl=info msg="update available" obj=updater
+t=2026-02-16T01:56:45+0800 lvl=info msg="update available" obj=updater
+t=2026-02-16T07:56:46+0800 lvl=info msg="update available" obj=updater
+t=2026-02-16T13:56:47+0800 lvl=info msg="update available" obj=updater
+t=2026-02-16T19:56:47+0800 lvl=info msg="update available" obj=updater
+t=2026-02-17T01:56:48+0800 lvl=info msg="update available" obj=updater
+t=2026-02-17T07:56:49+0800 lvl=info msg="update available" obj=updater
+t=2026-02-17T13:56:49+0800 lvl=info msg="update available" obj=updater
+t=2026-02-17T19:56:50+0800 lvl=info msg="update available" obj=updater
+t=2026-02-18T01:56:51+0800 lvl=info msg="update available" obj=updater
+t=2026-02-18T07:56:52+0800 lvl=info msg="update available" obj=updater
+t=2026-02-18T13:56:52+0800 lvl=info msg="update available" obj=updater
+t=2026-02-18T19:56:53+0800 lvl=info msg="update available" obj=updater
+t=2026-02-19T01:56:54+0800 lvl=info msg="update available" obj=updater
+t=2026-02-19T07:56:54+0800 lvl=info msg="update available" obj=updater
+t=2026-02-19T13:56:55+0800 lvl=info msg="update available" obj=updater
+t=2026-02-19T19:56:56+0800 lvl=info msg="update available" obj=updater
+t=2026-02-20T01:56:57+0800 lvl=info msg="update available" obj=updater
+t=2026-02-20T07:56:58+0800 lvl=info msg="update available" obj=updater
+t=2026-02-20T13:56:59+0800 lvl=info msg="update available" obj=updater
+t=2026-02-20T19:57:00+0800 lvl=info msg="update available" obj=updater
+t=2026-02-21T01:57:00+0800 lvl=info msg="update available" obj=updater
+t=2026-02-21T07:57:01+0800 lvl=info msg="update available" obj=updater
+t=2026-02-21T13:57:02+0800 lvl=info msg="update available" obj=updater
+t=2026-02-21T19:57:03+0800 lvl=info msg="update available" obj=updater
+t=2026-02-22T01:57:04+0800 lvl=info msg="update available" obj=updater
+t=2026-02-22T07:57:05+0800 lvl=info msg="update available" obj=updater
+t=2026-02-22T13:57:06+0800 lvl=info msg="update available" obj=updater
+t=2026-02-22T19:57:07+0800 lvl=info msg="update available" obj=updater
+t=2026-02-23T01:57:08+0800 lvl=info msg="update available" obj=updater
+t=2026-02-23T07:57:08+0800 lvl=info msg="update available" obj=updater
+t=2026-02-23T13:57:09+0800 lvl=info msg="update available" obj=updater
+t=2026-02-23T19:57:10+0800 lvl=info msg="update available" obj=updater
+t=2026-02-24T01:57:12+0800 lvl=info msg="update available" obj=updater
+t=2026-02-24T07:57:13+0800 lvl=info msg="update available" obj=updater
+t=2026-02-24T13:57:14+0800 lvl=info msg="update available" obj=updater
+t=2026-02-24T19:57:15+0800 lvl=info msg="update available" obj=updater
+t=2026-02-25T01:57:16+0800 lvl=info msg="update available" obj=updater
+t=2026-02-25T07:57:17+0800 lvl=info msg="update available" obj=updater
+t=2026-02-25T13:57:18+0800 lvl=info msg="update available" obj=updater
+t=2026-02-25T19:57:19+0800 lvl=info msg="update available" obj=updater
+t=2026-02-25T21:47:28+0800 lvl=eror msg="heartbeat timeout, terminating session" obj=tunnels.session obj=csess id=44d08021026b clientid=4be5207282faf00789e07c9ded6beb0c
+t=2026-02-25T21:47:28+0800 lvl=eror msg="session closed, starting reconnect loop" obj=tunnels.session obj=csess id=f8b2bc8f88b6 err="session closed"
+t=2026-02-25T21:47:38+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T21:47:48+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T21:47:59+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T21:48:11+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T21:48:25+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T21:48:43+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com on 127.0.0.53:53: read udp 127.0.0.1:38156->127.0.0.53:53: i/o timeout"
+t=2026-02-25T21:49:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T21:49:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T21:50:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T21:51:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T21:51:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T21:52:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T21:53:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T21:53:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T21:54:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T21:55:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T21:55:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T21:56:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T21:57:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T21:57:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T21:58:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T21:59:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T21:59:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:00:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:01:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:01:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:02:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:03:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:03:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:04:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:05:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:05:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:06:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:07:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:07:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:08:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:09:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:09:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:10:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:11:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:11:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:12:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:13:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:13:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:14:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:15:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:15:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:16:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:17:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:17:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:18:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:19:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:19:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:20:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:21:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:21:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:22:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:23:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:23:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:24:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:25:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:25:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:26:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:27:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:27:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:28:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:29:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:29:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:30:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:31:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:31:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:32:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:33:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:33:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:34:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:35:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:35:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:36:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:37:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:37:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:38:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:39:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:39:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:40:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:41:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:41:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:42:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:43:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:43:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:44:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:45:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:45:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:46:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:47:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:47:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:48:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:49:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:49:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:50:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:51:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:51:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:52:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:53:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:53:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com on 127.0.0.53:53: read udp 127.0.0.1:55829->127.0.0.53:53: i/o timeout"
+t=2026-02-25T22:54:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:55:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:55:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:56:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:57:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:57:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:58:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:59:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T22:59:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T23:00:29+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T23:01:09+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T23:01:49+0800 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="failed to dial ngrok server with address \"connect.ngrok-agent.com:443\": dial tcp: lookup connect.ngrok-agent.com: i/o timeout"
+t=2026-02-25T23:02:20+0800 lvl=info msg="client session established" obj=tunnels.session
+t=2026-02-25T23:02:20+0800 lvl=info msg="tunnel session started" obj=tunnels.session
+t=2026-02-26T01:57:19+0800 lvl=info msg="update available" obj=updater
+t=2026-02-26T07:57:20+0800 lvl=info msg="update available" obj=updater
+t=2026-02-26T13:57:21+0800 lvl=info msg="update available" obj=updater
+t=2026-02-26T19:57:22+0800 lvl=info msg="update available" obj=updater
+t=2026-02-27T01:57:23+0800 lvl=info msg="update available" obj=updater
+t=2026-02-27T07:57:23+0800 lvl=info msg="update available" obj=updater
+t=2026-02-27T13:57:24+0800 lvl=info msg="update available" obj=updater
+t=2026-02-27T19:57:25+0800 lvl=info msg="update available" obj=updater
+t=2026-02-28T01:57:27+0800 lvl=info msg="update available" obj=updater
+t=2026-02-28T07:57:27+0800 lvl=info msg="update available" obj=updater
+t=2026-02-28T13:57:29+0800 lvl=info msg="update available" obj=updater
+t=2026-02-28T19:57:30+0800 lvl=info msg="update available" obj=updater
+t=2026-02-28T20:56:10+0800 lvl=eror msg="heartbeat timeout, terminating session" obj=tunnels.session obj=csess id=697b300323e2 clientid=4be5207282faf00789e07c9ded6beb0c
+t=2026-02-28T20:56:10+0800 lvl=eror msg="session closed, starting reconnect loop" obj=tunnels.session obj=csess id=f8b2bc8f88b6 err="session closed"
+t=2026-02-28T20:56:11+0800 lvl=info msg="client session established" obj=tunnels.session
+t=2026-02-28T20:56:11+0800 lvl=info msg="tunnel session started" obj=tunnels.session
+t=2026-03-01T01:57:31+0800 lvl=info msg="update available" obj=updater
+t=2026-03-01T07:57:33+0800 lvl=info msg="update available" obj=updater
+t=2026-03-01T13:57:33+0800 lvl=info msg="update available" obj=updater
+t=2026-03-01T19:57:34+0800 lvl=info msg="update available" obj=updater
+t=2026-03-02T01:57:35+0800 lvl=info msg="update available" obj=updater
+t=2026-03-02T07:57:36+0800 lvl=info msg="update available" obj=updater
+t=2026-03-02T13:57:41+0800 lvl=warn msg="failed to check for update" obj=updater err="Post \"https://update.equinox.io/check\": context deadline exceeded"
+t=2026-03-02T19:57:42+0800 lvl=info msg="update available" obj=updater
+t=2026-03-03T01:57:43+0800 lvl=info msg="update available" obj=updater
+t=2026-03-03T07:57:44+0800 lvl=info msg="update available" obj=updater
+t=2026-03-03T13:57:46+0800 lvl=info msg="update available" obj=updater
+t=2026-03-03T19:57:47+0800 lvl=info msg="update available" obj=updater
+t=2026-03-04T01:57:48+0800 lvl=info msg="update available" obj=updater
+t=2026-03-04T07:57:49+0800 lvl=info msg="update available" obj=updater
+t=2026-03-04T13:57:49+0800 lvl=info msg="update available" obj=updater
+t=2026-03-04T19:57:50+0800 lvl=info msg="update available" obj=updater
+t=2026-03-05T01:57:51+0800 lvl=info msg="update available" obj=updater
+t=2026-03-05T07:57:52+0800 lvl=info msg="update available" obj=updater
+t=2026-03-05T13:57:53+0800 lvl=info msg="update available" obj=updater
+t=2026-03-05T19:57:53+0800 lvl=info msg="update available" obj=updater
+t=2026-03-06T01:57:54+0800 lvl=info msg="update available" obj=updater
+t=2026-03-06T07:57:55+0800 lvl=info msg="update available" obj=updater
+t=2026-03-06T13:57:56+0800 lvl=info msg="update available" obj=updater
+t=2026-03-06T19:57:57+0800 lvl=info msg="update available" obj=updater
+t=2026-03-07T01:57:58+0800 lvl=info msg="update available" obj=updater
+t=2026-03-07T03:12:13+0800 lvl=eror msg="session closed, starting reconnect loop" obj=tunnels.session obj=csess id=f8b2bc8f88b6 err="read EOF from remote peer"
+t=2026-03-07T03:12:13+0800 lvl=info msg="client session established" obj=tunnels.session
+t=2026-03-07T03:12:13+0800 lvl=info msg="tunnel session started" obj=tunnels.session
+t=2026-03-07T03:12:29+0800 lvl=eror msg="heartbeat timeout, terminating session" obj=tunnels.session obj=csess id=d8ec953e8944 clientid=4be5207282faf00789e07c9ded6beb0c
+t=2026-03-07T07:57:59+0800 lvl=info msg="update available" obj=updater
+t=2026-03-07T13:58:00+0800 lvl=info msg="update available" obj=updater
+t=2026-03-07T19:58:01+0800 lvl=info msg="update available" obj=updater
+t=2026-03-08T01:58:03+0800 lvl=info msg="update available" obj=updater
+t=2026-03-08T07:58:04+0800 lvl=info msg="update available" obj=updater
+t=2026-03-08T13:58:04+0800 lvl=info msg="update available" obj=updater
+t=2026-03-08T19:58:06+0800 lvl=info msg="update available" obj=updater
+t=2026-03-09T01:58:07+0800 lvl=info msg="update available" obj=updater
+t=2026-03-09T07:58:08+0800 lvl=info msg="update available" obj=updater
+t=2026-03-09T13:58:09+0800 lvl=info msg="update available" obj=updater
+t=2026-03-09T19:58:10+0800 lvl=info msg="update available" obj=updater
+t=2026-03-10T01:58:11+0800 lvl=info msg="update available" obj=updater
+t=2026-03-10T07:58:12+0800 lvl=info msg="update available" obj=updater
+t=2026-03-10T13:58:13+0800 lvl=info msg="update available" obj=updater
+t=2026-03-10T19:58:15+0800 lvl=info msg="update available" obj=updater
+t=2026-03-11T01:58:15+0800 lvl=info msg="update available" obj=updater
+t=2026-03-11T07:58:16+0800 lvl=info msg="update available" obj=updater
+t=2026-03-11T13:58:17+0800 lvl=info msg="update available" obj=updater
+t=2026-03-11T19:58:18+0800 lvl=info msg="update available" obj=updater
+t=2026-03-12T01:58:19+0800 lvl=info msg="update available" obj=updater
+t=2026-03-12T07:58:20+0800 lvl=info msg="update available" obj=updater
+t=2026-03-12T13:58:21+0800 lvl=info msg="update available" obj=updater
+t=2026-03-12T19:58:22+0800 lvl=info msg="update available" obj=updater
+t=2026-03-13T01:58:22+0800 lvl=info msg="update available" obj=updater
+t=2026-03-13T07:58:23+0800 lvl=info msg="update available" obj=updater
+t=2026-03-13T13:58:24+0800 lvl=info msg="update available" obj=updater
+t=2026-03-13T19:58:25+0800 lvl=info msg="update available" obj=updater
+t=2026-03-14T01:58:26+0800 lvl=info msg="update available" obj=updater
+t=2026-03-14T07:58:27+0800 lvl=info msg="update available" obj=updater
+t=2026-03-14T13:58:28+0800 lvl=info msg="update available" obj=updater
+t=2026-03-14T19:58:29+0800 lvl=info msg="update available" obj=updater
+t=2026-03-15T01:58:31+0800 lvl=info msg="update available" obj=updater
+t=2026-03-15T06:50:15+0800 lvl=eror msg="session closed, starting reconnect loop" obj=tunnels.session obj=csess id=f8b2bc8f88b6 err="read EOF from remote peer"
+t=2026-03-15T06:50:16+0800 lvl=info msg="client session established" obj=tunnels.session
+t=2026-03-15T06:50:16+0800 lvl=info msg="tunnel session started" obj=tunnels.session
+t=2026-03-15T06:50:31+0800 lvl=eror msg="heartbeat timeout, terminating session" obj=tunnels.session obj=csess id=e077b70125b0 clientid=4be5207282faf00789e07c9ded6beb0c
+t=2026-03-15T07:58:32+0800 lvl=info msg="update available" obj=updater
+t=2026-03-15T13:58:32+0800 lvl=info msg="update available" obj=updater
+t=2026-03-15T19:58:34+0800 lvl=info msg="update available" obj=updater
+t=2026-03-16T01:58:35+0800 lvl=info msg="update available" obj=updater
+t=2026-03-16T07:58:36+0800 lvl=info msg="update available" obj=updater
+t=2026-03-16T13:58:38+0800 lvl=info msg="update available" obj=updater
+t=2026-03-16T19:58:39+0800 lvl=info msg="update available" obj=updater
+t=2026-03-17T01:58:41+0800 lvl=info msg="update available" obj=updater
+t=2026-03-17T07:58:41+0800 lvl=info msg="update available" obj=updater
+t=2026-03-17T13:58:42+0800 lvl=info msg="update available" obj=updater
+t=2026-03-17T19:58:43+0800 lvl=info msg="update available" obj=updater
+t=2026-03-18T01:58:44+0800 lvl=info msg="update available" obj=updater
+t=2026-03-18T07:58:45+0800 lvl=info msg="update available" obj=updater
+t=2026-03-18T13:58:47+0800 lvl=info msg="update available" obj=updater
+t=2026-03-18T19:58:48+0800 lvl=info msg="update available" obj=updater
+t=2026-03-19T01:58:50+0800 lvl=info msg="update available" obj=updater
+t=2026-03-19T07:40:10+0800 lvl=eror msg="session closed, starting reconnect loop" obj=tunnels.session obj=csess id=f8b2bc8f88b6 err="read EOF from remote peer"
+t=2026-03-19T07:40:11+0800 lvl=info msg="client session established" obj=tunnels.session
+t=2026-03-19T07:40:11+0800 lvl=info msg="tunnel session started" obj=tunnels.session
+t=2026-03-19T07:40:31+0800 lvl=eror msg="heartbeat timeout, terminating session" obj=tunnels.session obj=csess id=e5b7f3b306df clientid=4be5207282faf00789e07c9ded6beb0c
+t=2026-03-19T07:58:50+0800 lvl=info msg="update available" obj=updater
+t=2026-03-19T13:58:51+0800 lvl=info msg="update available" obj=updater
+t=2026-03-19T19:58:52+0800 lvl=info msg="update available" obj=updater
+t=2026-03-20T01:58:53+0800 lvl=info msg="update available" obj=updater
+t=2026-03-20T07:58:54+0800 lvl=info msg="update available" obj=updater
+t=2026-03-20T13:58:54+0800 lvl=info msg="update available" obj=updater
+t=2026-03-20T19:58:55+0800 lvl=info msg="update available" obj=updater
+t=2026-03-21T01:58:56+0800 lvl=info msg="update available" obj=updater
+t=2026-03-21T07:58:56+0800 lvl=info msg="update available" obj=updater
+t=2026-03-21T13:58:57+0800 lvl=info msg="update available" obj=updater
+t=2026-03-21T19:58:58+0800 lvl=info msg="update available" obj=updater
+t=2026-03-22T00:17:12+0800 lvl=eror msg="session closed, starting reconnect loop" obj=tunnels.session obj=csess id=f8b2bc8f88b6 err="read EOF from remote peer"
+t=2026-03-22T00:17:13+0800 lvl=info msg="client session established" obj=tunnels.session
+t=2026-03-22T00:17:13+0800 lvl=info msg="tunnel session started" obj=tunnels.session
+t=2026-03-22T00:17:30+0800 lvl=eror msg="heartbeat timeout, terminating session" obj=tunnels.session obj=csess id=e2ae2f97e64a clientid=4be5207282faf00789e07c9ded6beb0c
+t=2026-03-22T01:58:59+0800 lvl=info msg="update available" obj=updater
+t=2026-03-22T07:58:59+0800 lvl=info msg="update available" obj=updater
+t=2026-03-22T13:59:00+0800 lvl=info msg="update available" obj=updater
+t=2026-03-22T19:59:02+0800 lvl=info msg="update available" obj=updater
+t=2026-03-23T01:59:03+0800 lvl=info msg="update available" obj=updater
+t=2026-03-23T07:59:04+0800 lvl=info msg="update available" obj=updater
+t=2026-03-23T13:59:05+0800 lvl=info msg="update available" obj=updater
+t=2026-03-23T19:59:06+0800 lvl=info msg="update available" obj=updater
+t=2026-03-24T01:59:07+0800 lvl=info msg="update available" obj=updater
+t=2026-03-24T07:59:07+0800 lvl=info msg="update available" obj=updater
+t=2026-03-24T13:59:09+0800 lvl=info msg="update available" obj=updater
+t=2026-03-24T19:59:09+0800 lvl=info msg="update available" obj=updater
+t=2026-03-25T01:59:11+0800 lvl=info msg="update available" obj=updater
+t=2026-03-25T07:59:11+0800 lvl=info msg="update available" obj=updater
+t=2026-03-25T13:59:12+0800 lvl=info msg="update available" obj=updater
+t=2026-03-25T19:59:13+0800 lvl=info msg="update available" obj=updater
+t=2026-03-26T01:59:14+0800 lvl=info msg="update available" obj=updater
+t=2026-03-26T07:59:15+0800 lvl=info msg="update available" obj=updater
+t=2026-03-26T13:59:16+0800 lvl=info msg="update available" obj=updater
+t=2026-03-26T19:59:17+0800 lvl=info msg="update available" obj=updater
+t=2026-03-27T01:59:18+0800 lvl=info msg="update available" obj=updater
+t=2026-03-27T02:16:04+0800 lvl=eror msg="session closed, starting reconnect loop" obj=tunnels.session obj=csess id=f8b2bc8f88b6 err="read EOF from remote peer"
+t=2026-03-27T02:16:05+0800 lvl=info msg="client session established" obj=tunnels.session
+t=2026-03-27T02:16:05+0800 lvl=info msg="tunnel session started" obj=tunnels.session
+t=2026-03-27T02:16:24+0800 lvl=eror msg="heartbeat timeout, terminating session" obj=tunnels.session obj=csess id=ac4a67fdfe79 clientid=4be5207282faf00789e07c9ded6beb0c
+t=2026-03-27T07:59:19+0800 lvl=info msg="update available" obj=updater
+t=2026-03-27T13:59:20+0800 lvl=info msg="update available" obj=updater
+t=2026-03-27T19:59:21+0800 lvl=info msg="update available" obj=updater
+t=2026-03-28T01:59:22+0800 lvl=info msg="update available" obj=updater
+t=2026-03-28T07:59:23+0800 lvl=info msg="update available" obj=updater
+t=2026-03-28T13:59:24+0800 lvl=info msg="update available" obj=updater
+t=2026-03-28T19:59:25+0800 lvl=info msg="update available" obj=updater
+t=2026-03-29T01:59:25+0800 lvl=info msg="update available" obj=updater
+t=2026-03-29T07:59:26+0800 lvl=info msg="update available" obj=updater
+t=2026-03-29T13:59:28+0800 lvl=info msg="update available" obj=updater
+t=2026-03-29T19:59:28+0800 lvl=info msg="update available" obj=updater
+t=2026-03-29T21:37:32+0800 lvl=eror msg="session closed, starting reconnect loop" obj=tunnels.session obj=csess id=f8b2bc8f88b6 err="read EOF from remote peer"
+t=2026-03-29T21:37:33+0800 lvl=info msg="client session established" obj=tunnels.session
+t=2026-03-29T21:37:33+0800 lvl=info msg="tunnel session started" obj=tunnels.session
+t=2026-03-29T21:37:55+0800 lvl=eror msg="heartbeat timeout, terminating session" obj=tunnels.session obj=csess id=9a42298b79d1 clientid=4be5207282faf00789e07c9ded6beb0c
+t=2026-03-30T01:59:29+0800 lvl=info msg="update available" obj=updater
+t=2026-03-30T07:59:30+0800 lvl=info msg="update available" obj=updater
+t=2026-03-30T13:59:31+0800 lvl=info msg="update available" obj=updater
+t=2026-03-30T19:59:33+0800 lvl=info msg="update available" obj=updater
+t=2026-03-31T01:59:34+0800 lvl=info msg="update available" obj=updater
+t=2026-03-31T07:59:35+0800 lvl=info msg="update available" obj=updater
+t=2026-03-31T13:59:36+0800 lvl=info msg="update available" obj=updater
+t=2026-03-31T19:59:39+0800 lvl=info msg="update available" obj=updater
+t=2026-04-01T01:59:40+0800 lvl=info msg="update available" obj=updater
+t=2026-04-01T07:59:44+0800 lvl=info msg="update available" obj=updater
+t=2026-04-01T13:59:44+0800 lvl=info msg="update available" obj=updater
+t=2026-04-01T19:59:45+0800 lvl=info msg="update available" obj=updater
+t=2026-04-02T01:59:46+0800 lvl=info msg="update available" obj=updater
+t=2026-04-02T07:59:46+0800 lvl=info msg="update available" obj=updater
+t=2026-04-02T13:59:47+0800 lvl=info msg="update available" obj=updater
+t=2026-04-02T19:59:48+0800 lvl=info msg="update available" obj=updater
+t=2026-04-03T01:59:49+0800 lvl=info msg="update available" obj=updater
+t=2026-04-03T07:59:49+0800 lvl=info msg="update available" obj=updater
+t=2026-04-03T13:59:50+0800 lvl=info msg="update available" obj=updater
+t=2026-04-03T19:59:51+0800 lvl=info msg="update available" obj=updater
+t=2026-04-04T01:59:51+0800 lvl=info msg="update available" obj=updater
+t=2026-04-04T07:59:52+0800 lvl=info msg="update available" obj=updater
+t=2026-04-04T13:59:53+0800 lvl=info msg="update available" obj=updater
+t=2026-04-04T19:59:54+0800 lvl=info msg="update available" obj=updater
+t=2026-04-05T01:59:54+0800 lvl=info msg="update available" obj=updater
+t=2026-04-05T07:59:55+0800 lvl=info msg="update available" obj=updater
+t=2026-04-05T13:59:56+0800 lvl=info msg="update available" obj=updater
+t=2026-04-05T19:59:57+0800 lvl=info msg="update available" obj=updater
+t=2026-04-06T01:59:58+0800 lvl=info msg="update available" obj=updater
+t=2026-04-06T07:59:59+0800 lvl=info msg="update available" obj=updater
+t=2026-04-06T14:00:00+0800 lvl=info msg="update available" obj=updater
+t=2026-04-06T20:00:02+0800 lvl=info msg="update available" obj=updater
+t=2026-04-07T02:00:04+0800 lvl=info msg="update available" obj=updater
+t=2026-04-07T08:00:05+0800 lvl=info msg="update available" obj=updater

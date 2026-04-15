@@ -40,12 +40,21 @@ services:
     build: . 
     container_name: rag-python
     restart: always
+    
+    # 1. 啟用 NVIDIA Runtime
+    runtime: nvidia
+    
+    # 2. 合併所有的環境變數
     environment:
-      MYSQL_HOST: mysql
-      MYSQL_USER: E107
-      MYSQL_PASSWORD: 123
-      MYSQL_DB: rag_db
-      OLLAMA_BASE_URL: http://ollama:11434
+      - MYSQL_HOST=mysql
+      - MYSQL_USER=E107
+      - MYSQL_PASSWORD=123
+      - MYSQL_DB=rag_db
+      - OLLAMA_BASE_URL=http://ollama:11434
+      # 顯卡設定
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      
     ports:
       - "5000:5000"  
     depends_on:
@@ -55,7 +64,6 @@ services:
         condition: service_started
     networks:
       - ai-net
-
   # 4. Nginx 
   nginx:
     image: nginx:latest
