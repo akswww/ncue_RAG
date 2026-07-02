@@ -1,19 +1,20 @@
 import os
+from typing import List, Dict, Any
+
 from dotenv import load_dotenv
+
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnablePassthrough
 from langchain_core.output_parsers import StrOutputParser
-from langchain_community.chat_models import ChatOllama
+from langchain_openai import ChatOpenAI
 from langchain_community.embeddings import HuggingFaceEmbeddings
-from langchain_community.vectorstores import FAISS 
+from langchain_community.vectorstores import FAISS
 from langchain_classic.retrievers import EnsembleRetriever
 from langchain_community.retrievers import BM25Retriever
-from typing import List, Dict, Any
-import torch
 
 load_dotenv(override=True)
 
-TEMPLATE  = """你是一個專業的問答助手。請單純根據下方的【背景資訊】來回答最後的【問題】。
+TEMPLATE = """你是一個專業的問答助手。請單純根據下方的【背景資訊】來回答最後的【問題】。
 
 規範:
 1. 必須使用台灣繁體中文回答。
@@ -77,75 +78,77 @@ TEMPLATE1 = """
 【改寫結果】：
 """
 
+
 def runnydocker():
     return os.path.exists("/.dockerenv")
+
 
 class RAG():
     """RAG 選擇性模型與向量模型與給LLM用的Prompt"""
 
     def __init__(
         self,
-        model_name: str = "gpt-oss:20b",
+        model_name: str = "openai/gpt-oss-20b",
         template: str = TEMPLATE,
         top_k: int = 5,
     ):
         self.template = template
         self.top_k = top_k
         self.model_name = model_name
-        device = "cuda" if torch.cuda.is_available() else "cpu"
         self.prompt = ChatPromptTemplate.from_template(self.template)
         self.history_prompt = ChatPromptTemplate.from_template(TEMPLATE1)
-        # Embedding 使用 CPU，讓 GPU 記憶體留給 LLM
         self.embedding_model = HuggingFaceEmbeddings(
             model_name="BAAI/bge-m3",
-            model_kwargs={"device": device},
+            model_kwargs={"device": "cpu"},        # embedding 留 CPU,VRAM 全給 LLM
             encode_kwargs={"normalize_embeddings": True}
         )
-        
-        # 初始化這些屬性，避免 reload 時報錯
+
+        # 初始化這些屬性,避免 reload 時報錯
         self.vector_store = None
         self.retriever = None
         self.retriever_combine = None
         self.bm25_retriever = None
 
+        # vLLM server 的位址(server 另外用指令啟動,見檔案最下方註解)
         if runnydocker():
-            base_url = "http://ollama:11434"
+            base_url = "http://vllm:8000/v1"        # docker network 內的服務名
         else:
-            base_url = "http://localhost:11434"
-            
-        self.model = ChatOllama(model=model_name, base_url=base_url)
-        #self.reload_vector_store()
-        
+            base_url = "http://localhost:8000/v1"
+
+        self.model = ChatOpenAI(
+            model=self.model_name,
+            base_url=base_url,
+            api_key="EMPTY",
+            temperature=0.7,
+            max_tokens=2048,
+            timeout=120,
+            streaming=True,
+            extra_body={"reasoning_effort": "low"},
+        )
 
     def reload_vector_store(self):
         """重新載入向量資料庫與檢索器"""
-        
-        
         if os.path.exists("./faiss_index"):
             self.vector_store = FAISS.load_local(
-                "./faiss_index", 
-                self.embedding_model, 
+                "./faiss_index",
+                self.embedding_model,
                 allow_dangerous_deserialization=True
             )
-            
-            # 取得文件數量，決定是否使用 BM25
+
             doc_count = len(self.vector_store.docstore._dict)
             print(f"📊 向量資料庫文件數量: {doc_count}")
-            
+
             self.retriever = self.vector_store.as_retriever(
                 search_kwargs={"k": self.top_k}
             )
-            
+
             docs = list(self.vector_store.docstore._dict.values())
-            self.bm25_retriever = BM25Retriever.from_documents(
-                    docs,
-                    k = 5
-                )
-               
+            self.bm25_retriever = BM25Retriever.from_documents(docs, k=self.top_k)
+
             self.retriever_combine = EnsembleRetriever(
-                            retrievers=[self.bm25_retriever, self.retriever],
-                            weights=[0.5, 0.5]
-                  )
+                retrievers=[self.bm25_retriever, self.retriever],
+                weights=[0.5, 0.5]
+            )
         else:
             self.bm25_retriever = None
             self.retriever = None
@@ -163,33 +166,48 @@ class RAG():
             )
         else:
             self.chain = None
+
     def get_standalone_question(self, question: str, history: List[Dict[str, Any]]) -> str:
-        """
-        利用歷史紀錄優化使用者的問題。
-        如果沒有歷史紀錄，直接回傳原問題。
-        """
+        """利用歷史紀錄優化使用者的問題。沒有歷史就直接回傳原問題。"""
         if not history:
             return question
+
         formatted_history = []
         for chat in reversed(history):
             q = chat.get("question", "").strip()
             a = chat.get("answer", "").strip()
             formatted_history.append(f"使用者：{q}\n回答：{a}")
         history_str = "\n\n".join(formatted_history)
-        formatted_history = None
-        
-        # 建立一個專門處理歷史紀錄的 Chain
+
         history_chain = (
-            self.history_prompt 
-            | self.model 
+            self.history_prompt
+            | self.model
             | StrOutputParser()
         )
-        
-        # TEMPLATE1 裡的 {context} 對應到這裡的 history_str
+
         new_question = history_chain.invoke({
-            "context": history_str, 
+            "context": history_str,
             "question": question
         })
-        
-        print(f"🔄 優化後的問題: {new_question}") # Debug 用
+
+        print(f"🔄 優化後的問題: {new_question}")
         return new_question
+
+
+# ─────────────────────────────────────────────────────────────
+# vLLM server 另外啟動(不在這支程式裡),終端機或 docker 跑:
+#
+#   vllm serve openai/gpt-oss-20b \
+#     --quantization mxfp4 \
+#     --dtype bfloat16 \
+#    3090會有問題 --kv-cache-dtype fp8 \
+#     --max-num-seqs 5 \
+#     --max-model-len 12288 \
+#     --gpu-memory-utilization 0.93 \
+#     --enforce-eager \
+#     --port 8000
+#
+# 啟動後看 log 那行:
+#   Maximum concurrency for 12288 tokens per request: N
+# N >= 5 就 OK;不到再降 max-model-len 或調高 gpu-memory-utilization。
+# ─────────────────────────────────────────────────────────────

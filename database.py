@@ -10,7 +10,7 @@ class SQL:
             pool_name="rag_pool",
             pool_size=32,              
             pool_reset_session=True,  
-            host="mysql",
+            host="localhost",
             user="E107",
             password='123',
             autocommit=True

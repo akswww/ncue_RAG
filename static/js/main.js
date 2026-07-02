@@ -57,97 +57,102 @@ function createdb() {
 }
 
 // 頁面中間的測試提問
-function askQuestion() {
+async function askQuestion() {
     let question = document.getElementById("questionInput").value;
     let resultBox = document.getElementById("answerResult");
     let btn = document.getElementById("askBtn");
     if (!question) { alert("請輸入問題！"); return; }
     if (isChatLoading) { alert("請稍候，系統正在處理中..."); return; }
     document.getElementById("questionInput").value = '';
-    resultBox.innerHTML = '<span class="loading">AI 思考中...</span>';
     btn.disabled = true;
     isChatLoading = true;
 
-    let formData = new FormData();
-    formData.append("question", question);
-    formData.append("user_id", currentUserId);
-    fetch("/question", { method: "POST", body: formData })
-        .then(res => res.text())
-        .then(text => {
-            // 嘗試解析 JSON
-            let data;
-            try {
-                data = JSON.parse(text);
-            } catch (e) {
-                data = null;
-            }
-
-            if (data && data.type === 'list') {
-                // 建立按鈕列表
-                resultBox.innerHTML = '';
-                const container = document.createElement('div');
-                container.style.display = 'flex';
-                container.style.flexDirection = 'column';
-                container.style.gap = '8px';
-                
-                if (data.items.length === 0) {
-                    container.textContent = '目前沒有任何資料';
-                } else {
-                    data.items.forEach(item => {
-                        const btnEl = document.createElement('button');
-                        btnEl.textContent = `${item.question.substring(0, 30)}${item.question.length > 30 ? '...' : ''}`;
-                        btnEl.style.padding = '8px 12px';
-                        btnEl.style.border = '1px solid #3498db';
-                        btnEl.style.borderRadius = '8px';
-                        btnEl.style.background = '#fff';
-                        btnEl.style.color = '#3498db';
-                        btnEl.style.cursor = 'pointer';
-                        btnEl.style.textAlign = 'left';
-                        btnEl.onmouseover = () => { btnEl.style.background = '#3498db'; btnEl.style.color = '#fff'; };
-                        btnEl.onmouseout = () => { btnEl.style.background = '#fff'; btnEl.style.color = '#3498db'; };
-                        btnEl.onclick = () => fetchCheckResult(item.id, resultBox);
-                        container.appendChild(btnEl);
-                    });
-                }
-                resultBox.appendChild(container);
-                isChatLoading = false;
-            } else if (data && data.type === 'file') {
-                // 建立檔案按鈕列表
-                resultBox.innerHTML = '';
-                const container = document.createElement('div');
-                container.style.display = 'flex';
-                container.style.flexDirection = 'column';
-                container.style.gap = '8px';
-
-                if (!data.items || data.items.length === 0) {
-                    container.textContent = '目前沒有任何資料';
-                } else {
-                    data.items.forEach(filename => {
-                        const btnEl = document.createElement('button');
-                        btnEl.textContent = `${filename.substring(0, 60)}${filename.length > 60 ? '...' : ''}`;
-                        btnEl.style.padding = '8px 12px';
-                        btnEl.style.border = '1px solid #3498db';
-                        btnEl.style.borderRadius = '8px';
-                        btnEl.style.background = '#fff';
-                        btnEl.style.color = '#3498db';
-                        btnEl.style.cursor = 'pointer';
-                        btnEl.style.textAlign = 'left';
-                        btnEl.onmouseover = () => { btnEl.style.background = '#3498db'; btnEl.style.color = '#fff'; };
-                        btnEl.onmouseout = () => { btnEl.style.background = '#fff'; btnEl.style.color = '#3498db'; };
-                        btnEl.onclick = () => fetchFilefast(filename);
-                        container.appendChild(btnEl);
-                    });
-                }
-                resultBox.appendChild(container);
-                isChatLoading = false;
+    // 特殊指令走原本的 JSON 路由
+    if (question === '!check' || question === '!filelist') {
+        resultBox.innerHTML = '<span class="loading">查詢中...</span>';
+        let formData = new FormData();
+        formData.append("question", question);
+        formData.append("user_id", currentUserId);
+        try {
+            const res = await fetch("/question", { method: "POST", body: formData });
+            const text = await res.text();
+            const data = JSON.parse(text);
+            resultBox.innerHTML = '';
+            const container = document.createElement('div');
+            container.style.display = 'flex';
+            container.style.flexDirection = 'column';
+            container.style.gap = '8px';
+            const items = data.type === 'list' ? data.items : (data.items || []);
+            if (items.length === 0) {
+                container.textContent = '目前沒有任何資料';
+            } else if (data.type === 'list') {
+                items.forEach(item => {
+                    const btnEl = document.createElement('button');
+                    btnEl.textContent = `${item.question.substring(0, 30)}${item.question.length > 30 ? '...' : ''}`;
+                    btnEl.style.cssText = 'padding:8px 12px;border:1px solid #3498db;border-radius:8px;background:#fff;color:#3498db;cursor:pointer;text-align:left;';
+                    btnEl.onmouseover = () => { btnEl.style.background = '#3498db'; btnEl.style.color = '#fff'; };
+                    btnEl.onmouseout = () => { btnEl.style.background = '#fff'; btnEl.style.color = '#3498db'; };
+                    btnEl.onclick = () => fetchCheckResult(item.id, resultBox);
+                    container.appendChild(btnEl);
+                });
             } else {
-                // 一般文字回應，解析 Markdown
-                resultBox.innerHTML = marked.parse(text);
-                isChatLoading = false;
+                items.forEach(filename => {
+                    const btnEl = document.createElement('button');
+                    btnEl.textContent = `${filename.substring(0, 60)}${filename.length > 60 ? '...' : ''}`;
+                    btnEl.style.cssText = 'padding:8px 12px;border:1px solid #3498db;border-radius:8px;background:#fff;color:#3498db;cursor:pointer;text-align:left;';
+                    btnEl.onmouseover = () => { btnEl.style.background = '#3498db'; btnEl.style.color = '#fff'; };
+                    btnEl.onmouseout = () => { btnEl.style.background = '#fff'; btnEl.style.color = '#3498db'; };
+                    btnEl.onclick = () => fetchFilefast(filename);
+                    container.appendChild(btnEl);
+                });
             }
-        })
-        .catch(err => { resultBox.innerText = "發生錯誤: " + err; })
-        .finally(() => { btn.disabled = false; });
+            resultBox.appendChild(container);
+        } catch (err) {
+            resultBox.innerText = "發生錯誤: " + err;
+        }
+        isChatLoading = false;
+        btn.disabled = false;
+        return;
+    }
+
+    // 一般問題走 streaming
+    resultBox.textContent = '';
+    let rawText = '';
+    let buffer = '';
+    try {
+        const formData = new FormData();
+        formData.append("question", question);
+        formData.append("user_id", currentUserId);
+        const response = await fetch("/question_stream", { method: "POST", body: formData });
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+
+        while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split('\n');
+            buffer = lines.pop();
+            for (const line of lines) {
+                if (!line.startsWith('data: ')) continue;
+                const data = line.slice(6);
+                if (data === '[DONE]') {
+                    resultBox.innerHTML = marked.parse(rawText);
+                    isChatLoading = false;
+                    btn.disabled = false;
+                    return;
+                }
+                try {
+                    rawText += JSON.parse(data);
+                    resultBox.textContent = rawText;
+                } catch (e) {}
+            }
+        }
+    } catch (err) {
+        resultBox.innerText = "發生錯誤: " + err;
+    }
+    isChatLoading = false;
+    btn.disabled = false;
 }
 
 function fetchFilefast(filename) {
@@ -310,114 +315,104 @@ function handleChatKey(e) {
     if (e.key === 'Enter') askQuestion();
 }
 
-// --- 聊天發送 (已整合後端 API) ---
-function sendMessage() {
+// --- 聊天發送 (已整合後端 API，支援 Streaming) ---
+async function sendMessage() {
     const text = chatInput.value.trim();
-    if (!text) {alert("請輸入訊息！"); return; };
+    if (!text) { alert("請輸入訊息！"); return; }
     if (isChatLoading) { alert("請稍候，系統正在處理中..."); return; }
     chatInput.value = '';
     isChatLoading = true;
-    // 1. 顯示使用者訊息
+
     addMessage(text, 'user');
-    chatInput.value = '';
+    const loadingDiv = addMessage('', 'bot');
 
-    // 2. 顯示 Loading 狀態
-    const loadingDiv = addMessage('...', 'bot');
-
-    // 3. 呼叫後端 API
-    let formData = new FormData();
-    formData.append("question", text);
-    formData.append("user_id", currentUserId);
-    fetch("/question", {
-        method: "POST",
-        body: formData
-    })
-    .then(res => res.text())
-    .then(text => {
-        // 嘗試解析 JSON
-        let data;
+    // 特殊指令走原本的 JSON 路由
+    if (text === '!check' || text === '!filelist') {
+        let formData = new FormData();
+        formData.append("question", text);
+        formData.append("user_id", currentUserId);
         try {
-            data = JSON.parse(text);
-        } catch (e) {
-            data = null;
-        }
-
-        // 4. 判斷是否為列表類型（!check 的回應）
-        if (data && data.type === 'list') {
-            // 建立按鈕列表
+            const res = await fetch("/question", { method: "POST", body: formData });
+            const resText = await res.text();
+            const data = JSON.parse(resText);
             loadingDiv.innerHTML = '';
             const container = document.createElement('div');
             container.style.display = 'flex';
             container.style.flexDirection = 'column';
             container.style.gap = '8px';
-            
-            if (data.items.length === 0) {
+            const items = data.items || [];
+            if (items.length === 0) {
                 container.textContent = '目前沒有任何資料';
-            } else {
-                data.items.forEach(item => {
+            } else if (data.type === 'list') {
+                items.forEach(item => {
                     const btn = document.createElement('button');
                     btn.textContent = `${item.question.substring(0, 30)}${item.question.length > 30 ? '...' : ''}`;
-                    btn.style.padding = '8px 12px';
-                    btn.style.border = '1px solid #3498db';
-                    btn.style.borderRadius = '8px';
-                    btn.style.background = '#fff';
-                    btn.style.color = '#3498db';
-                    btn.style.cursor = 'pointer';
-                    btn.style.textAlign = 'left';
+                    btn.style.cssText = 'padding:8px 12px;border:1px solid #3498db;border-radius:8px;background:#fff;color:#3498db;cursor:pointer;text-align:left;';
                     btn.onmouseover = () => { btn.style.background = '#3498db'; btn.style.color = '#fff'; };
                     btn.onmouseout = () => { btn.style.background = '#fff'; btn.style.color = '#3498db'; };
                     btn.onclick = () => fetchSearchId(item.id);
                     container.appendChild(btn);
                 });
-            }
-            isChatLoading = false;
-            loadingDiv.appendChild(container);
-            loadingDiv.classList.add('markdown-body');
-        } else if (data && data.type === 'file') {
-            loadingDiv.innerHTML = '';
-            const container = document.createElement('div');
-            container.style.display = 'flex';
-            container.style.flexDirection = 'column';
-            container.style.gap = '8px';
-
-            if (!data.items || data.items.length === 0) {
-                container.textContent = '目前沒有任何資料';
             } else {
-                data.items.forEach(filename => {
+                items.forEach(filename => {
                     const btn = document.createElement('button');
-
-                    // 檔名太長截斷顯示
                     btn.textContent = `${filename.substring(0, 60)}${filename.length > 60 ? '...' : ''}`;
-
-                    btn.style.padding = '8px 12px';
-                    btn.style.border = '1px solid #3498db';
-                    btn.style.borderRadius = '8px';
-                    btn.style.background = '#fff';
-                    btn.style.color = '#3498db';
-                    btn.style.cursor = 'pointer';
-                    btn.style.textAlign = 'left';
+                    btn.style.cssText = 'padding:8px 12px;border:1px solid #3498db;border-radius:8px;background:#fff;color:#3498db;cursor:pointer;text-align:left;';
                     btn.onmouseover = () => { btn.style.background = '#3498db'; btn.style.color = '#fff'; };
                     btn.onmouseout = () => { btn.style.background = '#fff'; btn.style.color = '#3498db'; };
                     btn.onclick = () => fetchFile(filename);
-
                     container.appendChild(btn);
                 });
             }
-            isChatLoading = false;
             loadingDiv.appendChild(container);
             loadingDiv.classList.add('markdown-body');
-        } else {
-            // 一般文字回應，解析 Markdown
-            
-            isChatLoading = false;
-            loadingDiv.innerHTML = marked.parse(text);
-            loadingDiv.classList.add('markdown-body');
+        } catch (err) {
+            loadingDiv.textContent = "錯誤: " + err;
         }
+        isChatLoading = false;
         scrollToBottom();
-    })
-    .catch(err => {
+        return;
+    }
+
+    // 一般問題走 streaming
+    let rawText = '';
+    let buffer = '';
+    try {
+        const formData = new FormData();
+        formData.append("question", text);
+        formData.append("user_id", currentUserId);
+        const response = await fetch("/question_stream", { method: "POST", body: formData });
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+
+        while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split('\n');
+            buffer = lines.pop();
+            for (const line of lines) {
+                if (!line.startsWith('data: ')) continue;
+                const data = line.slice(6);
+                if (data === '[DONE]') {
+                    loadingDiv.innerHTML = marked.parse(rawText);
+                    loadingDiv.classList.add('markdown-body');
+                    isChatLoading = false;
+                    scrollToBottom();
+                    return;
+                }
+                try {
+                    rawText += JSON.parse(data);
+                    loadingDiv.textContent = rawText;
+                    scrollToBottom();
+                } catch (e) {}
+            }
+        }
+    } catch (err) {
         loadingDiv.textContent = "錯誤: " + err;
-    });
+    }
+    isChatLoading = false;
+    scrollToBottom();
 }
 
 function fetchFile(filename) {

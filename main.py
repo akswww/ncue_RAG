@@ -1,5 +1,5 @@
 import os
-from flask import Flask, request, render_template,abort, jsonify, send_from_directory
+from flask import Flask, request, render_template, abort, jsonify, send_from_directory, Response, stream_with_context
 from RAG import RAG
 from pdf import PDFExtractor
 from vector import RAGVectorDB
@@ -9,6 +9,7 @@ from langchain_community.vectorstores import FAISS
 import torch
 import requests
 import hashlib
+import json
 from bs4 import BeautifulSoup
 
 
@@ -209,6 +210,50 @@ def question_api():
     return answer
 
 
+@app.route("/question_stream", methods=["POST"])
+def question_stream():
+    """
+    Streaming 版本的問答 API，使用 SSE 逐字回傳 vLLM 的輸出
+    """
+    question = request.form.get("question")
+    user_id = request.form.get("user_id")
+
+    if not question:
+        return "Question is required.", 400
+    if not rag.chain:
+        return "向量資料庫尚未建立。", 503
+
+    original_question = question
+    history = sql.get_history_by_user(user_id)
+    if history:
+        question = rag.get_standalone_question(question, history)
+
+    def generate(q, orig_q, uid):
+        full_answer = ""
+        try:
+            for chunk in rag.chain.stream(q):
+                if chunk:
+                    full_answer += chunk
+                    yield f"data: {json.dumps(chunk)}\n\n"
+        except Exception as e:
+            yield f"data: {json.dumps('[ERROR] ' + str(e))}\n\n"
+        finally:
+            if full_answer:
+                sql.add_qa(q, full_answer)
+                sql.add_history(uid, "web", orig_q, full_answer)
+            yield "data: [DONE]\n\n"
+
+    return Response(
+        stream_with_context(generate(question, original_question, user_id)),
+        mimetype="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "X-Accel-Buffering": "no",
+            "Connection": "keep-alive",
+        },
+    )
+
+
 @app.route("/search_id", methods=["POST"])
 def search_id():
     """
@@ -238,6 +283,8 @@ def preview_file():
         return "File not found.", 404
     return send_from_directory(folder_path, safe_filename, as_attachment=False)
 
+
+# ======================== LINE BOT ========================
 @app.route("/callback", methods=['POST'])
 def callback():
     signature = request.headers['X-Line-Signature']
@@ -282,4 +329,4 @@ def handle_file_message(event):
         )
         
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
+    app.run(host="0.0.0.0", port=5000, threaded=True)
